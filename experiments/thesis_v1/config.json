@@ -1,0 +1,28 @@
+{
+  "protocol": "thesis_v1",
+  "seed": 20261207,
+  "mesh_seed": 42,
+  "mesh_samples": 5000,
+  "scale": 1.0,
+  "encoding": "quantized",
+  "counts_per_stratum": {
+    "validation": 20,
+    "test": 120
+  },
+  "backends": [
+    "cadquery",
+    "freecad"
+  ],
+  "property_tolerances": {
+    "volume_relative_error": 1e-06,
+    "area_relative_error": 1e-06,
+    "bbox_relative_error": 1e-06,
+    "symmetric_difference_relative_volume": 1e-06
+  },
+  "analytic_volume_tolerance": 1e-07,
+  "sample_timeout_seconds": 180,
+  "backend_timeout_seconds": 60,
+  "selection": "SHA256(seed|split|stratum|official_id), smallest hashes; no success-based replacement",
+  "weighting": "report strata separately; balanced pooled rate is not the population rate",
+  "reference_frame": "unaltered upstream coordinates, no centering/scaling/ICP; normalized length mapped 1:1"
+}

@@ -1,0 +1,310 @@
+﻿suite,id,stratum,operation_count,unresolved_count,first_unresolved_command,first_unresolved_reason
+analytic_rule,block,analytic,2,0,,
+analytic_rule,chamfer,analytic,3,0,,
+analytic_rule,fillet,analytic,3,0,,
+analytic_rule,plate_hole,analytic,4,0,,
+analytic_rule,revolved_ring,analytic,2,0,,
+analytic_rule,ring,analytic,2,0,,
+analytic_rule,semicircle,analytic,2,0,,
+analytic_rule,tilted,analytic,2,0,,
+analytic_rule,block_s0.25_r0_t0,analytic,2,0,,
+analytic_rule,block_s0.25_r0_t1,analytic,2,0,,
+analytic_rule,block_s0.25_r37_t0,analytic,2,0,,
+analytic_rule,block_s0.25_r37_t1,analytic,2,0,,
+analytic_rule,block_s0.25_r90_t0,analytic,2,0,,
+analytic_rule,block_s0.25_r90_t1,analytic,2,0,,
+analytic_rule,block_s1.0_r0_t0,analytic,2,0,,
+analytic_rule,block_s1.0_r0_t1,analytic,2,0,,
+analytic_rule,block_s1.0_r37_t0,analytic,2,0,,
+analytic_rule,block_s1.0_r37_t1,analytic,2,0,,
+analytic_rule,block_s1.0_r90_t0,analytic,2,0,,
+analytic_rule,block_s1.0_r90_t1,analytic,2,0,,
+analytic_rule,block_s4.0_r0_t0,analytic,2,0,,
+analytic_rule,block_s4.0_r0_t1,analytic,2,0,,
+analytic_rule,block_s4.0_r37_t0,analytic,2,0,,
+analytic_rule,block_s4.0_r37_t1,analytic,2,0,,
+analytic_rule,block_s4.0_r90_t0,analytic,2,0,,
+analytic_rule,block_s4.0_r90_t1,analytic,2,0,,
+test_rule,0102/100003660,manual,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100001985,manual,1,1,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0101/100002042,manual,12,0,,
+test_rule,0101/100002728,manual,6,0,,
+test_rule,0102/100003507,manual,7,3,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003323,manual,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000992,manual,3,1,Draft,Draft needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003764,manual,6,0,,
+test_rule,0101/100002428,manual,6,2,Mirror,Mirror needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000150,manual,15,9,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002733,manual,1,1,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0102/100004145,manual,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0103/100004268,manual,7,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100002885,manual,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000145,manual,5,5,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0101/100002463,manual,2,0,,
+test_rule,0103/100004315,manual,20,0,,
+test_rule,0101/100002247,manual,5,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100001726,manual,6,0,,
+test_rule,0101/100001830,manual,3,3,Ext,unsupported spline or topology-based feature limits
+test_rule,0101/100002341,manual,5,1,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0101/100002512,manual,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000095,manual,3,1,Draft,Draft needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000272,manual,8,4,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100001133,manual,4,0,,
+test_rule,0101/100001646,manual,4,4,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0101/100001863,manual,4,0,,
+test_rule,0101/100001964,manual,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003951,manual,6,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003600,manual,5,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003690,manual,5,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003855,manual,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100001005,manual,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003613,manual,8,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000714,manual,4,0,,
+test_rule,0101/100002334,manual,5,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100004223,manual,9,1,Mirror,Mirror needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003647,manual,5,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100004098,manual,4,0,,
+test_rule,0101/100002714,manual,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100002916,manual,2,0,,
+test_rule,0100/100000739,manual,2,2,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0101/100002725,manual,9,1,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0100/100001072,manual,8,4,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002749,manual,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100001174,manual,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100001188,manual,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002602,manual,2,0,,
+test_rule,0100/100000569,manual,2,2,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0100/100000741,manual,2,0,,
+test_rule,0101/100001835,manual,3,3,Ext,unsupported spline or topology-based feature limits
+test_rule,0100/100001306,manual,5,3,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100004152,manual,4,2,Mirror,Mirror needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100001483,manual,7,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000913,manual,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000263,manual,9,7,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002421,manual,7,5,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100002943,manual,7,3,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000196,manual,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003418,manual,1,1,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0102/100004121,manual,17,1,Mirror,Mirror needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002582,manual,5,1,Groove,Groove needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000935,manual,4,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000370,manual,6,0,,
+test_rule,0100/100000470,manual,6,6,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0103/100004349,manual,7,5,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002333,manual,7,5,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100001871,manual,2,0,,
+test_rule,0101/100001688,manual,8,6,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100001790,manual,5,3,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100001635,manual,16,8,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0103/100004367,manual,11,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003246,manual,2,0,,
+test_rule,0102/100003606,manual,6,0,,
+test_rule,0100/100001387,manual,7,3,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002625,manual,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003409,manual,5,3,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100001542,manual,4,0,,
+test_rule,0101/100001768,manual,7,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000857,manual,7,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100001766,manual,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003063,manual,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002627,manual,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003464,manual,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000611,manual,2,0,,
+test_rule,0100/100000110,manual,10,4,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100004210,manual,5,5,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0100/100001032,manual,9,3,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002820,manual,2,0,,
+test_rule,0103/100004500,manual,7,1,Mirror,Mirror needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002509,manual,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100001774,manual,4,0,,
+test_rule,0101/100001840,manual,5,3,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000945,manual,3,3,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0102/100004224,manual,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003197,manual,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003731,manual,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002248,manual,13,5,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003131,manual,3,3,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0102/100003977,manual,2,2,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0101/100002511,manual,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003744,manual,7,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003181,manual,5,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003390,manual,5,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100001127,manual,6,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003387,manual,5,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002657,manual,1,1,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0100/100000329,manual,10,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002231,manual,10,8,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002076,manual,5,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003143,manual,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0100/100000929,manual,8,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003141,manual,7,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003377,manual,1,1,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0100/100000546,manual,2,0,,
+test_rule,0102/100003491,manual,7,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0101/100002204,manual,2,2,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0102/100004201,manual,9,5,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0102/100003273,manual,16,0,,
+test_rule,0101/100001530,manual,12,0,,
+test_rule,0094/00133837,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0005/00007720,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0051/00072478,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0029/00042214,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0064/00091133,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0041/00059540,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0035/00051025,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0045/00064780,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0055/00078956,augmented,8,4,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0089/00126614,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0041/00059375,augmented,8,2,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0076/00108429,augmented,6,4,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0015/00021728,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0010/00015578,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0001/00001642,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0043/00061361,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0041/00058594,augmented,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0069/00098513,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0028/00040943,augmented,3,1,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0015/00021703,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0090/00127743,augmented,6,4,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0097/00138406,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0011/00016348,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0078/00111729,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0061/00087491,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0010/00015216,augmented,9,7,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0061/00087413,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0043/00062040,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0014/00019869,augmented,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0031/00044323,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0081/00115769,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0056/00080426,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0034/00049106,augmented,1,1,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0063/00090732,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0072/00103217,augmented,11,7,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0029/00041418,augmented,1,1,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0031/00044578,augmented,1,1,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0089/00126984,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0038/00054037,augmented,9,7,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0056/00079855,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0021/00031093,augmented,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0033/00046952,augmented,3,1,Mirror,Mirror needs CATIA topology/axis mapping; source rows preserved
+test_rule,0098/00139742,augmented,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0055/00078494,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0029/00042249,augmented,2,2,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+test_rule,0030/00042682,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0095/00135706,augmented,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0079/00112422,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0007/00010981,augmented,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0013/00018486,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0044/00063431,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0035/00050417,augmented,4,2,Mirror,Mirror needs CATIA topology/axis mapping; source rows preserved
+test_rule,0082/00117408,augmented,6,4,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0067/00095969,augmented,7,5,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0087/00124109,augmented,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0048/00068371,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0009/00013998,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0086/00122677,augmented,4,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0050/00071997,augmented,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0048/00068237,augmented,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0001/00002568,augmented,4,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0043/00061703,augmented,5,3,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0079/00112522,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0051/00073020,augmented,4,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0058/00082825,augmented,4,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0093/00133352,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0091/00129192,augmented,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0006/00009785,augmented,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0098/00140433,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0082/00116487,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0087/00124803,augmented,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0034/00048936,augmented,3,1,Mirror,Mirror needs CATIA topology/axis mapping; source rows preserved
+test_rule,0062/00088160,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0017/00025532,augmented,7,5,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0050/00071377,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0061/00087711,augmented,6,6,Ext,"1 validation error for Sketch
+loops.0.curves.1.line
+  Value error, zero length line [type=value_error, input_value={'kind': 'line', 'start':..., -0.11743421052631578]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+test_rule,0014/00020777,augmented,4,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0049/00070893,augmented,5,3,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0044/00063376,augmented,4,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0015/00021295,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0021/00030210,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0018/00025692,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0010/00014468,augmented,7,5,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0005/00008350,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0012/00017676,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0056/00079877,augmented,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0097/00137797,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0074/00105982,augmented,7,5,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0047/00067408,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0048/00068789,augmented,4,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0094/00134696,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0071/00101460,augmented,4,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0083/00118156,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0039/00056264,augmented,7,5,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0099/00141657,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0089/00127398,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0019/00027558,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0067/00095654,augmented,4,2,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0036/00051103,augmented,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0063/00090287,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0031/00044515,augmented,2,2,Ext,only explicit OffsetLimit extents are supported
+test_rule,0043/00061950,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0019/00028180,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0051/00073146,augmented,6,4,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0082/00116412,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0042/00060501,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0047/00067978,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0009/00013576,augmented,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0056/00080821,augmented,6,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0064/00092049,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0094/00134122,augmented,5,3,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0078/00112005,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0019/00027351,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0082/00117737,augmented,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+test_rule,0086/00122419,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0060/00086088,augmented,5,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0040/00057263,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0046/00066648,augmented,4,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+test_rule,0087/00123855,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+test_rule,0055/00078628,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0100/100001219,manual,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0100/100000826,manual,4,2,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0103/100004421,manual,9,5,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0102/100002860,manual,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0101/100002395,manual,12,10,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0100/100001078,manual,4,0,,
+validation_rule,0101/100002016,manual,6,0,,
+validation_rule,0101/100002397,manual,10,0,,
+validation_rule,0102/100003106,manual,2,2,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+validation_rule,0102/100004250,manual,7,5,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0100/100000184,manual,6,2,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+validation_rule,0101/100002780,manual,5,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0101/100002135,manual,5,1,Mirror,Mirror needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0102/100003800,manual,6,0,,
+validation_rule,0102/100003534,manual,2,2,Rev,"revolve supports local AbsoluteAxis H/V, not backend edge indices"
+validation_rule,0103/100004424,manual,9,3,Mirror,Mirror needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0102/100004038,manual,4,2,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0100/100000471,manual,3,1,Mirror,Mirror needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0100/100000797,manual,2,0,,
+validation_rule,0101/100002468,manual,5,1,Mirror,Mirror needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0008/00011861,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0006/00009889,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0010/00015488,augmented,4,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0009/00013402,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0092/00131676,augmented,4,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0059/00084132,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0091/00129899,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0058/00082537,augmented,3,1,Shell,Shell needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0095/00135299,augmented,8,2,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0049/00070351,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0091/00129467,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0082/00116471,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0055/00079241,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0040/00057557,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0010/00015409,augmented,3,1,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0095/00135419,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0072/00103081,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0032/00046257,augmented,5,3,Fillet,Fillet needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0068/00096796,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved
+validation_rule,0011/00016786,augmented,3,1,Chamfer,Chamfer needs CATIA topology/axis mapping; source rows preserved

@@ -1,0 +1,109 @@
+{
+  "schema_version": "0.1",
+  "model_id": "tilted",
+  "units": "mm",
+  "source": {
+    "dataset": "IR4CAD analytic example",
+    "expected": {
+      "volume": 3000,
+      "bbox_min": [
+        5,
+        7,
+        -1
+      ],
+      "bbox_max": [
+        25,
+        22,
+        9
+      ]
+    }
+  },
+  "operations": [
+    {
+      "id": "tilted_sketch",
+      "kind": "sketch",
+      "frame": {
+        "origin": [
+          5,
+          7,
+          9
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "x_axis": [
+          1,
+          0,
+          0
+        ]
+      },
+      "loops": [
+        {
+          "role": "outer",
+          "curves": [
+            {
+              "kind": "line",
+              "start": [
+                0,
+                0
+              ],
+              "end": [
+                20,
+                0
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                20,
+                0
+              ],
+              "end": [
+                20,
+                10
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                20,
+                10
+              ],
+              "end": [
+                0,
+                10
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                0,
+                10
+              ],
+              "end": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tilted",
+      "kind": "extrude",
+      "profile": "tilted_sketch",
+      "forward": 15,
+      "backward": 0,
+      "boolean": "new",
+      "target": null
+    }
+  ],
+  "outputs": [
+    "tilted"
+  ],
+  "partial": false,
+  "warnings": []
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "0.1",
+  "model_id": "revolved_ring",
+  "units": "mm",
+  "source": {
+    "dataset": "IR4CAD analytic example",
+    "expected": {
+      "volume": 18849.55592153876
+    }
+  },
+  "operations": [
+    {
+      "id": "revolve_sketch",
+      "kind": "sketch",
+      "frame": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "x_axis": [
+          1,
+          0,
+          0
+        ]
+      },
+      "loops": [
+        {
+          "role": "outer",
+          "curves": [
+            {
+              "kind": "line",
+              "start": [
+                10,
+                0
+              ],
+              "end": [
+                20,
+                0
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                20,
+                0
+              ],
+              "end": [
+                20,
+                20
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                20,
+                20
+              ],
+              "end": [
+                10,
+                20
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                10,
+                20
+              ],
+              "end": [
+                10,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "revolved",
+      "kind": "revolve",
+      "profile": "revolve_sketch",
+      "target": null,
+      "axis_origin": [
+        0,
+        0,
+        0
+      ],
+      "axis_direction": [
+        0,
+        1,
+        0
+      ],
+      "angle": 6.283185307179586,
+      "boolean": "new"
+    }
+  ],
+  "outputs": [
+    "revolved"
+  ],
+  "partial": false,
+  "warnings": []
+}

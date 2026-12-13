@@ -1,0 +1,16 @@
+/.venv/
+/.research/
+/.tools/
+/data/*
+!/data/.gitkeep
+/runs/
+/build/
+/dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+*.log
+
+/.idea/

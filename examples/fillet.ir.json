@@ -1,0 +1,110 @@
+{
+  "schema_version": "0.1",
+  "model_id": "fillet",
+  "units": "mm",
+  "source": {
+    "dataset": "IR4CAD analytic example",
+    "expected": {}
+  },
+  "operations": [
+    {
+      "id": "base_sketch",
+      "kind": "sketch",
+      "frame": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "x_axis": [
+          1,
+          0,
+          0
+        ]
+      },
+      "loops": [
+        {
+          "role": "outer",
+          "curves": [
+            {
+              "kind": "line",
+              "start": [
+                0,
+                0
+              ],
+              "end": [
+                80,
+                0
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                80,
+                0
+              ],
+              "end": [
+                80,
+                50
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                80,
+                50
+              ],
+              "end": [
+                0,
+                50
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                0,
+                50
+              ],
+              "end": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "kind": "extrude",
+      "profile": "base_sketch",
+      "forward": 20,
+      "backward": 0,
+      "boolean": "new",
+      "target": null
+    },
+    {
+      "id": "finished",
+      "kind": "fillet",
+      "target": "base",
+      "size": 2,
+      "selector": {
+        "axis": "z",
+        "position": 20,
+        "geometry": "line",
+        "tolerance": 1e-05,
+        "expected_count": 4
+      }
+    }
+  ],
+  "outputs": [
+    "finished"
+  ],
+  "partial": false,
+  "warnings": []
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": "0.1",
+  "model_id": "block_s1.0_r90_t0",
+  "units": "mm",
+  "source": {
+    "dataset": "IR4CAD analytic metamorphic control",
+    "expected": {
+      "volume": 80000.0,
+      "area": 13200.0,
+      "bbox_min": [
+        -50.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        4.898587196589413e-15,
+        80.0,
+        20.0
+      ]
+    }
+  },
+  "operations": [
+    {
+      "id": "base_sketch",
+      "kind": "sketch",
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_axis": [
+          6.123233995736766e-17,
+          1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "loops": [
+        {
+          "curves": [
+            {
+              "kind": "line",
+              "start": [
+                0.0,
+                0.0
+              ],
+              "end": [
+                80.0,
+                0.0
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                80.0,
+                0.0
+              ],
+              "end": [
+                80.0,
+                50.0
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                80.0,
+                50.0
+              ],
+              "end": [
+                0.0,
+                50.0
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                0.0,
+                50.0
+              ],
+              "end": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "role": "outer"
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "kind": "extrude",
+      "profile": "base_sketch",
+      "target": null,
+      "forward": 20.0,
+      "backward": 0.0,
+      "boolean": "new"
+    }
+  ],
+  "outputs": [
+    "base"
+  ],
+  "partial": false,
+  "warnings": []
+}

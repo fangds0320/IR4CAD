@@ -1,0 +1,1096 @@
+{
+  "protocol": {
+    "protocol": "thesis_v1",
+    "seed": 20261207,
+    "mesh_seed": 42,
+    "mesh_samples": 5000,
+    "scale": 1.0,
+    "encoding": "quantized",
+    "counts_per_stratum": {
+      "validation": 20,
+      "test": 120
+    },
+    "backends": [
+      "cadquery",
+      "freecad"
+    ],
+    "property_tolerances": {
+      "volume_relative_error": 1e-06,
+      "area_relative_error": 1e-06,
+      "bbox_relative_error": 1e-06,
+      "symmetric_difference_relative_volume": 1e-06
+    },
+    "analytic_volume_tolerance": 1e-07,
+    "sample_timeout_seconds": 180,
+    "backend_timeout_seconds": 60,
+    "selection": "SHA256(seed|split|stratum|official_id), smallest hashes; no success-based replacement",
+    "weighting": "report strata separately; balanced pooled rate is not the population rate",
+    "reference_frame": "unaltered upstream coordinates, no centering/scaling/ICP; normalized length mapped 1:1"
+  },
+  "environment_fingerprint": "b69f784edd120d6be8492ceecd47aed27a428c9725c056637297905026934d5b",
+  "statistics": [
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "cadquery",
+      "attempted": 26,
+      "full_execution": 26,
+      "valid_full": 26,
+      "step_available": 0,
+      "mesh_available": 0,
+      "step_evaluated": 0,
+      "step_properties_pass": 0,
+      "step_brep_pass": 0,
+      "analytic_evaluated": 24,
+      "analytic_pass": 24,
+      "cross_evaluated": 26,
+      "cross_properties_pass": 26,
+      "full_execution_rate": 1.0,
+      "full_execution_wilson_95": [
+        0.8712710781407846,
+        1.0
+      ],
+      "valid_full_wilson_95": [
+        0.8712710781407846,
+        1.0
+      ],
+      "partial_outputs": 0,
+      "backend_seconds_successful": {
+        "n": 26,
+        "mean": 0.024485053846197282,
+        "median": 0.026240449999932025,
+        "p95": 0.035768975000110004,
+        "max": 0.038530000000719156
+      },
+      "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
+    },
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "freecad",
+      "attempted": 26,
+      "full_execution": 26,
+      "valid_full": 26,
+      "step_available": 0,
+      "mesh_available": 0,
+      "step_evaluated": 0,
+      "step_properties_pass": 0,
+      "step_brep_pass": 0,
+      "analytic_evaluated": 24,
+      "analytic_pass": 24,
+      "cross_evaluated": 26,
+      "cross_properties_pass": 26,
+      "full_execution_rate": 1.0,
+      "full_execution_wilson_95": [
+        0.8712710781407846,
+        1.0
+      ],
+      "valid_full_wilson_95": [
+        0.8712710781407846,
+        1.0
+      ],
+      "partial_outputs": 0,
+      "backend_seconds_successful": {
+        "n": 26,
+        "mean": 0.35255656923079814,
+        "median": 0.34737574999962817,
+        "p95": 0.40789005000033285,
+        "max": 0.4203085999997711
+      },
+      "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "augmented",
+      "backend": "cadquery",
+      "attempted": 120,
+      "full_execution": 0,
+      "valid_full": 0,
+      "step_available": 113,
+      "mesh_available": 114,
+      "step_evaluated": 0,
+      "step_properties_pass": 0,
+      "step_brep_pass": 0,
+      "analytic_evaluated": 0,
+      "analytic_pass": 0,
+      "cross_evaluated": 0,
+      "cross_properties_pass": 0,
+      "full_execution_rate": 0.0,
+      "full_execution_wilson_95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "valid_full_wilson_95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "partial_outputs": 0,
+      "backend_seconds_successful": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "augmented",
+      "backend": "freecad",
+      "attempted": 120,
+      "full_execution": 0,
+      "valid_full": 0,
+      "step_available": 113,
+      "mesh_available": 114,
+      "step_evaluated": 0,
+      "step_properties_pass": 0,
+      "step_brep_pass": 0,
+      "analytic_evaluated": 0,
+      "analytic_pass": 0,
+      "cross_evaluated": 0,
+      "cross_properties_pass": 0,
+      "full_execution_rate": 0.0,
+      "full_execution_wilson_95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "valid_full_wilson_95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "partial_outputs": 0,
+      "backend_seconds_successful": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "attempted": 120,
+      "full_execution": 22,
+      "valid_full": 22,
+      "step_available": 25,
+      "mesh_available": 119,
+      "step_evaluated": 6,
+      "step_properties_pass": 5,
+      "step_brep_pass": 5,
+      "analytic_evaluated": 0,
+      "analytic_pass": 0,
+      "cross_evaluated": 22,
+      "cross_properties_pass": 21,
+      "full_execution_rate": 0.18333333333333332,
+      "full_execution_wilson_95": [
+        0.12430300356014223,
+        0.2620091351717033
+      ],
+      "valid_full_wilson_95": [
+        0.12430300356014223,
+        0.2620091351717033
+      ],
+      "partial_outputs": 0,
+      "backend_seconds_successful": {
+        "n": 22,
+        "mean": 0.2678923227271794,
+        "median": 0.04825409999966723,
+        "p95": 0.16890949499929772,
+        "max": 4.526673899999878
+      },
+      "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "attempted": 120,
+      "full_execution": 24,
+      "valid_full": 24,
+      "step_available": 25,
+      "mesh_available": 119,
+      "step_evaluated": 7,
+      "step_properties_pass": 5,
+      "step_brep_pass": 5,
+      "analytic_evaluated": 0,
+      "analytic_pass": 0,
+      "cross_evaluated": 22,
+      "cross_properties_pass": 21,
+      "full_execution_rate": 0.2,
+      "full_execution_wilson_95": [
+        0.13824476478840256,
+        0.2803667350628196
+      ],
+      "valid_full_wilson_95": [
+        0.13824476478840256,
+        0.2803667350628196
+      ],
+      "partial_outputs": 0,
+      "backend_seconds_successful": {
+        "n": 24,
+        "mean": 0.6217137791666877,
+        "median": 0.42383749999999054,
+        "p95": 0.9407902249995911,
+        "max": 4.4990060000000085
+      },
+      "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "augmented",
+      "backend": "cadquery",
+      "attempted": 20,
+      "full_execution": 0,
+      "valid_full": 0,
+      "step_available": 19,
+      "mesh_available": 20,
+      "step_evaluated": 0,
+      "step_properties_pass": 0,
+      "step_brep_pass": 0,
+      "analytic_evaluated": 0,
+      "analytic_pass": 0,
+      "cross_evaluated": 0,
+      "cross_properties_pass": 0,
+      "full_execution_rate": 0.0,
+      "full_execution_wilson_95": [
+        0.0,
+        0.16112515805281938
+      ],
+      "valid_full_wilson_95": [
+        0.0,
+        0.16112515805281938
+      ],
+      "partial_outputs": 0,
+      "backend_seconds_successful": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "augmented",
+      "backend": "freecad",
+      "attempted": 20,
+      "full_execution": 0,
+      "valid_full": 0,
+      "step_available": 19,
+      "mesh_available": 20,
+      "step_evaluated": 0,
+      "step_properties_pass": 0,
+      "step_brep_pass": 0,
+      "analytic_evaluated": 0,
+      "analytic_pass": 0,
+      "cross_evaluated": 0,
+      "cross_properties_pass": 0,
+      "full_execution_rate": 0.0,
+      "full_execution_wilson_95": [
+        0.0,
+        0.16112515805281938
+      ],
+      "valid_full_wilson_95": [
+        0.0,
+        0.16112515805281938
+      ],
+      "partial_outputs": 0,
+      "backend_seconds_successful": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "attempted": 20,
+      "full_execution": 5,
+      "valid_full": 5,
+      "step_available": 20,
+      "mesh_available": 20,
+      "step_evaluated": 5,
+      "step_properties_pass": 5,
+      "step_brep_pass": 5,
+      "analytic_evaluated": 0,
+      "analytic_pass": 0,
+      "cross_evaluated": 5,
+      "cross_properties_pass": 5,
+      "full_execution_rate": 0.25,
+      "full_execution_wilson_95": [
+        0.11186170140766569,
+        0.468700877618744
+      ],
+      "valid_full_wilson_95": [
+        0.11186170140766569,
+        0.468700877618744
+      ],
+      "partial_outputs": 0,
+      "backend_seconds_successful": {
+        "n": 5,
+        "mean": 0.05162752000032924,
+        "median": 0.043835800000124436,
+        "p95": 0.09872306000015668,
+        "max": 0.10919800000010582
+      },
+      "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "attempted": 20,
+      "full_execution": 5,
+      "valid_full": 5,
+      "step_available": 20,
+      "mesh_available": 20,
+      "step_evaluated": 5,
+      "step_properties_pass": 5,
+      "step_brep_pass": 5,
+      "analytic_evaluated": 0,
+      "analytic_pass": 0,
+      "cross_evaluated": 5,
+      "cross_properties_pass": 5,
+      "full_execution_rate": 0.25,
+      "full_execution_wilson_95": [
+        0.11186170140766569,
+        0.468700877618744
+      ],
+      "valid_full_wilson_95": [
+        0.11186170140766569,
+        0.468700877618744
+      ],
+      "partial_outputs": 0,
+      "backend_seconds_successful": {
+        "n": 5,
+        "mean": 0.451972139999998,
+        "median": 0.35000140000011015,
+        "p95": 0.7522825800002464,
+        "max": 0.821873300000334
+      },
+      "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
+    }
+  ],
+  "metrics": [
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "cadquery",
+      "reference_type": "analytic_reference",
+      "full_execution": true,
+      "metric": "area_relative_error",
+      "n": 18,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "cadquery",
+      "reference_type": "analytic_reference",
+      "full_execution": true,
+      "metric": "bbox_relative_error",
+      "n": 21,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "cadquery",
+      "reference_type": "analytic_reference",
+      "full_execution": true,
+      "metric": "volume_relative_error",
+      "n": 24,
+      "mean": 1.3817129553392344e-16,
+      "median": 1.8189894035458566e-16,
+      "p95": 1.8499558354205575e-16,
+      "max": 2.573343600054235e-16
+    },
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "area_relative_error",
+      "n": 26,
+      "mean": 2.2345239198053286e-14,
+      "median": 0.0,
+      "p95": 1.0584739477327212e-16,
+      "max": 5.808350892896877e-13
+    },
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "bbox_relative_error",
+      "n": 26,
+      "mean": 1.8096943893860512e-16,
+      "median": 1.2189259435802046e-16,
+      "p95": 1.988694922621681e-16,
+      "max": 2.5005098890967587e-15
+    },
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "chamfer_squared_normalized",
+      "n": 26,
+      "mean": 7.989007558854379e-05,
+      "median": 8.765991526990875e-05,
+      "p95": 9.527730412195512e-05,
+      "max": 0.00011531061489641134
+    },
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "hausdorff_sampled_normalized",
+      "n": 26,
+      "mean": 0.026774218318540797,
+      "median": 0.027704030362522378,
+      "p95": 0.032684124792828936,
+      "max": 0.03415239239974629
+    },
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "volume_relative_error",
+      "n": 26,
+      "mean": 5.666156375876582e-14,
+      "median": 1.633247589288182e-16,
+      "p95": 5.456968210637567e-16,
+      "max": 1.468326534701189e-12
+    },
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "freecad",
+      "reference_type": "analytic_reference",
+      "full_execution": true,
+      "metric": "area_relative_error",
+      "n": 18,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "freecad",
+      "reference_type": "analytic_reference",
+      "full_execution": true,
+      "metric": "bbox_relative_error",
+      "n": 21,
+      "mean": 1.0498550110985592e-16,
+      "median": 1.2189259435802046e-16,
+      "p95": 1.9886949226216813e-16,
+      "max": 1.9886949226216813e-16
+    },
+    {
+      "suite": "analytic_rule",
+      "stratum": "analytic",
+      "backend": "freecad",
+      "reference_type": "analytic_reference",
+      "full_execution": true,
+      "metric": "volume_relative_error",
+      "n": 24,
+      "mean": 2.0793124661904035e-16,
+      "median": 1.8189894035458566e-16,
+      "p95": 3.637978807091713e-16,
+      "max": 3.637978807091713e-16
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "area_relative_error",
+      "n": 22,
+      "mean": 3.1578749907513115e-16,
+      "median": 1.580302651339593e-16,
+      "p95": 1.8964200907984e-15,
+      "max": 2.0771494410741126e-15
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "bbox_relative_error",
+      "n": 22,
+      "mean": 0.001646151660549681,
+      "median": 2.6041180895400444e-17,
+      "p95": 1.0240682193077991e-16,
+      "max": 0.03621533653209232
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "chamfer_squared_normalized",
+      "n": 22,
+      "mean": 7.853107624555387e-05,
+      "median": 8.307211768765284e-05,
+      "p95": 0.00011813953261771789,
+      "max": 0.00012127508977939818
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "hausdorff_sampled_normalized",
+      "n": 22,
+      "mean": 0.026753981280405247,
+      "median": 0.028006832906183304,
+      "p95": 0.034410425773731566,
+      "max": 0.034688532390250874
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "volume_relative_error",
+      "n": 22,
+      "mean": 4.957047733049836e-16,
+      "median": 1.6472139308105107e-16,
+      "p95": 2.5634370958137434e-15,
+      "max": 5.209262406056335e-15
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "external_reference",
+      "full_execution": true,
+      "metric": "chamfer_squared_normalized",
+      "n": 22,
+      "mean": 7.933323643661317e-05,
+      "median": 8.50637451394438e-05,
+      "p95": 0.00011670555342998042,
+      "max": 0.00012298011495185567
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "external_reference",
+      "full_execution": true,
+      "metric": "hausdorff_sampled_normalized",
+      "n": 22,
+      "mean": 0.027583113973125992,
+      "median": 0.029028653441031938,
+      "p95": 0.034409049597182204,
+      "max": 0.03516263092473077
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "area_relative_error",
+      "n": 6,
+      "mean": 4.216567764775025e-06,
+      "median": 1.4060617149337194e-12,
+      "p95": 1.897455094458243e-05,
+      "max": 2.5299400494374016e-05
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "bbox_relative_error",
+      "n": 6,
+      "mean": 5.2708815914567785e-09,
+      "median": 4.719547900183842e-13,
+      "p95": 2.3717336805283455e-08,
+      "max": 3.162274287016261e-08
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "symmetric_difference_relative_volume",
+      "n": 6,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "volume_relative_error",
+      "n": 6,
+      "mean": 8.03200855185266e-06,
+      "median": 1.8098396994823466e-12,
+      "p95": 3.6144033715497e-05,
+      "max": 4.8192044030753384e-05
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "reference_type": "external_reference",
+      "full_execution": true,
+      "metric": "chamfer_squared_normalized",
+      "n": 24,
+      "mean": 0.00018249038027173955,
+      "median": 8.366690646576712e-05,
+      "p95": 0.00012260826105558648,
+      "max": 0.00256580834733579
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "reference_type": "external_reference",
+      "full_execution": true,
+      "metric": "hausdorff_sampled_normalized",
+      "n": 24,
+      "mean": 0.03840970117204859,
+      "median": 0.02908840980265941,
+      "p95": 0.06600212131126987,
+      "max": 0.2484862066346939
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "area_relative_error",
+      "n": 7,
+      "mean": 0.03050239816909225,
+      "median": 1.806625327672368e-12,
+      "p95": 0.14945163126408678,
+      "max": 0.2134914877770543
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "bbox_relative_error",
+      "n": 7,
+      "mean": 2.2347344223035933e-08,
+      "median": 5.446352571365745e-13,
+      "p95": 9.685110683060036e-08,
+      "max": 1.2480611995650234e-07
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "symmetric_difference_relative_volume",
+      "n": 7,
+      "mean": 0.05963836150906106,
+      "median": 0.0,
+      "p95": 0.2922279713943989,
+      "max": 0.4174685305634274
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "volume_relative_error",
+      "n": 7,
+      "mean": 0.07047982238556483,
+      "median": 2.2051456727857103e-12,
+      "p95": 0.34533185286655793,
+      "max": 0.49331056464764034
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "area_relative_error",
+      "n": 5,
+      "mean": 4.253029505378177e-17,
+      "median": 0.0,
+      "p95": 1.7012118021512703e-16,
+      "max": 2.1265147526890885e-16
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "bbox_relative_error",
+      "n": 5,
+      "mean": 3.029723145190865e-17,
+      "median": 3.251155012199252e-17,
+      "p95": 5.951981266587668e-17,
+      "max": 5.954148539727756e-17
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "chamfer_squared_normalized",
+      "n": 5,
+      "mean": 5.601117926729552e-05,
+      "median": 5.3705937586008636e-05,
+      "p95": 9.203024345214684e-05,
+      "max": 0.00010121225710687052
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "hausdorff_sampled_normalized",
+      "n": 5,
+      "mean": 0.021747205745911116,
+      "median": 0.021180646469467775,
+      "p95": 0.029071858709468226,
+      "max": 0.030703161725046495
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "cross_backend_consistency",
+      "full_execution": true,
+      "metric": "volume_relative_error",
+      "n": 5,
+      "mean": 9.834982481250313e-17,
+      "median": 1.1116857690581276e-16,
+      "p95": 1.9731910455518846e-16,
+      "max": 2.020049918730798e-16
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "external_reference",
+      "full_execution": true,
+      "metric": "chamfer_squared_normalized",
+      "n": 5,
+      "mean": 5.664237736680452e-05,
+      "median": 5.4547964259952726e-05,
+      "p95": 9.389995344407054e-05,
+      "max": 0.00010370161580614685
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "external_reference",
+      "full_execution": true,
+      "metric": "hausdorff_sampled_normalized",
+      "n": 5,
+      "mean": 0.021708522796431585,
+      "median": 0.021584106440090508,
+      "p95": 0.029480783512232628,
+      "max": 0.031244369908790114
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "area_relative_error",
+      "n": 5,
+      "mean": 1.0368928381511366e-12,
+      "median": 4.5407107305016144e-13,
+      "p95": 2.580963849681657e-12,
+      "max": 2.940667155720786e-12
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "bbox_relative_error",
+      "n": 5,
+      "mean": 2.319998667964939e-13,
+      "median": 2.2572177114105549e-13,
+      "p95": 4.946205619297848e-13,
+      "max": 5.129471675275237e-13
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "symmetric_difference_relative_volume",
+      "n": 5,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "volume_relative_error",
+      "n": 5,
+      "mean": 1.9634205042206676e-11,
+      "median": 8.706096278884983e-13,
+      "p95": 7.671124354605756e-11,
+      "max": 9.557159173916611e-11
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "reference_type": "external_reference",
+      "full_execution": true,
+      "metric": "chamfer_squared_normalized",
+      "n": 5,
+      "mean": 5.678028391348113e-05,
+      "median": 5.499105769883804e-05,
+      "p95": 9.269638247604741e-05,
+      "max": 0.00010177031777627918
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "reference_type": "external_reference",
+      "full_execution": true,
+      "metric": "hausdorff_sampled_normalized",
+      "n": 5,
+      "mean": 0.021413602661429894,
+      "median": 0.020628328668784036,
+      "p95": 0.02941753489301277,
+      "max": 0.03059314362959589
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "area_relative_error",
+      "n": 5,
+      "mean": 1.0369353684461904e-12,
+      "median": 4.5407107305016144e-13,
+      "p95": 2.580963849681657e-12,
+      "max": 2.940667155720786e-12
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "bbox_relative_error",
+      "n": 5,
+      "mean": 2.320063706771193e-13,
+      "median": 2.2572177899406056e-13,
+      "p95": 4.946205619297848e-13,
+      "max": 5.129471675275237e-13
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "symmetric_difference_relative_volume",
+      "n": 5,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "reference_type": "official_step_reference",
+      "full_execution": true,
+      "metric": "volume_relative_error",
+      "n": 5,
+      "mean": 1.963425892460073e-11,
+      "median": 8.706096278884983e-13,
+      "p95": 7.671144086516214e-11,
+      "max": 9.5571793744158e-11
+    }
+  ],
+  "failures": [
+    {
+      "suite": "test_rule",
+      "stratum": "augmented",
+      "backend": "cadquery",
+      "category": "unsupported_axis_or_topology",
+      "count": 118
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "augmented",
+      "backend": "cadquery",
+      "category": "unsupported_Ext",
+      "count": 1
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "augmented",
+      "backend": "cadquery",
+      "category": "unsupported_feature_limits",
+      "count": 1
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "augmented",
+      "backend": "freecad",
+      "category": "unsupported_axis_or_topology",
+      "count": 118
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "augmented",
+      "backend": "freecad",
+      "category": "unsupported_Ext",
+      "count": 1
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "augmented",
+      "backend": "freecad",
+      "category": "unsupported_feature_limits",
+      "count": 1
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "category": "unsupported_axis_or_topology",
+      "count": 94
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "category": "solid_or_boolean_failure",
+      "count": 2
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "category": "unsupported_feature_limits",
+      "count": 2
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "category": "unsupported_axis_or_topology",
+      "count": 94
+    },
+    {
+      "suite": "test_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "category": "unsupported_feature_limits",
+      "count": 2
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "augmented",
+      "backend": "cadquery",
+      "category": "unsupported_axis_or_topology",
+      "count": 20
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "augmented",
+      "backend": "freecad",
+      "category": "unsupported_axis_or_topology",
+      "count": 20
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "cadquery",
+      "category": "unsupported_axis_or_topology",
+      "count": 15
+    },
+    {
+      "suite": "validation_rule",
+      "stratum": "manual",
+      "backend": "freecad",
+      "category": "unsupported_axis_or_topology",
+      "count": 15
+    }
+  ],
+  "not_run": [],
+  "complete_receipts": true,
+  "llm_result_available": false,
+  "limitations": [
+    "balanced sample not population representative",
+    "both backends use OCCT",
+    "mm is a declared normalized coordinate unit, not recovered manufacturing units",
+    "STEP property plus symmetric difference is a measured geometric check, not native history equivalence",
+    "finite mesh sampling has nonzero self-distance; coarse upstream STL causes extra error",
+    "no LLM/multi-agent result unless actually called",
+    "post-test engineering changes require a new protocol/output and disclosure"
+  ],
+  "supplementary": {
+    "artifact": "SUPPLEMENTARY.md",
+    "source": "runs/thesis_v1/supplementary/metric_stability.json",
+    "same_seed_repeatable": true,
+    "native_freecad_edit_passed": true,
+    "not_in_primary_whucad_metrics": true
+  }
+}

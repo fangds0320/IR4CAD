@@ -1,0 +1,110 @@
+{
+  "schema_version": "0.1",
+  "model_id": "block_s4.0_r37_t1",
+  "units": "mm",
+  "source": {
+    "dataset": "IR4CAD analytic metamorphic control",
+    "expected": {
+      "volume": 5120000.0,
+      "area": 211200.0,
+      "bbox_min": [
+        -117.36300463040965,
+        -2.0,
+        5.0
+      ],
+      "bbox_max": [
+        258.5633632151337,
+        350.30790941811404,
+        85.0
+      ]
+    }
+  },
+  "operations": [
+    {
+      "id": "base_sketch",
+      "kind": "sketch",
+      "frame": {
+        "origin": [
+          3.0,
+          -2.0,
+          5.0
+        ],
+        "x_axis": [
+          0.7986355100472928,
+          0.6018150231520483,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "loops": [
+        {
+          "curves": [
+            {
+              "kind": "line",
+              "start": [
+                0.0,
+                0.0
+              ],
+              "end": [
+                320.0,
+                0.0
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                320.0,
+                0.0
+              ],
+              "end": [
+                320.0,
+                200.0
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                320.0,
+                200.0
+              ],
+              "end": [
+                0.0,
+                200.0
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                0.0,
+                200.0
+              ],
+              "end": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "role": "outer"
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "kind": "extrude",
+      "profile": "base_sketch",
+      "target": null,
+      "forward": 80.0,
+      "backward": 0.0,
+      "boolean": "new"
+    }
+  ],
+  "outputs": [
+    "base"
+  ],
+  "partial": false,
+  "warnings": []
+}

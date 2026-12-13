@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1",
+  "model_id": "ring",
+  "units": "mm",
+  "source": {
+    "dataset": "IR4CAD analytic example",
+    "expected": {
+      "volume": 14137.166941154068,
+      "bbox_min": [
+        -20,
+        -20,
+        -5
+      ],
+      "bbox_max": [
+        20,
+        20,
+        10
+      ]
+    }
+  },
+  "operations": [
+    {
+      "id": "ring_sketch",
+      "kind": "sketch",
+      "frame": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "x_axis": [
+          1,
+          0,
+          0
+        ]
+      },
+      "loops": [
+        {
+          "role": "outer",
+          "curves": [
+            {
+              "kind": "circle",
+              "center": [
+                0,
+                0
+              ],
+              "radius": 20
+            }
+          ]
+        },
+        {
+          "role": "hole",
+          "curves": [
+            {
+              "kind": "circle",
+              "center": [
+                0,
+                0
+              ],
+              "radius": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ring",
+      "kind": "extrude",
+      "profile": "ring_sketch",
+      "forward": 10,
+      "backward": 5,
+      "boolean": "new",
+      "target": null
+    }
+  ],
+  "outputs": [
+    "ring"
+  ],
+  "partial": false,
+  "warnings": []
+}

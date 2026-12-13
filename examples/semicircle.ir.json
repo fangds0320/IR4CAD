@@ -1,0 +1,81 @@
+{
+  "schema_version": "0.1",
+  "model_id": "semicircle",
+  "units": "mm",
+  "source": {
+    "dataset": "IR4CAD analytic example",
+    "expected": {
+      "volume": 785.3981633974483
+    }
+  },
+  "operations": [
+    {
+      "id": "arc_sketch",
+      "kind": "sketch",
+      "frame": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "x_axis": [
+          1,
+          0,
+          0
+        ]
+      },
+      "loops": [
+        {
+          "role": "outer",
+          "curves": [
+            {
+              "kind": "arc",
+              "start": [
+                0,
+                0
+              ],
+              "mid": [
+                10,
+                10
+              ],
+              "end": [
+                20,
+                0
+              ]
+            },
+            {
+              "kind": "line",
+              "start": [
+                20,
+                0
+              ],
+              "end": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arc_body",
+      "kind": "extrude",
+      "profile": "arc_sketch",
+      "forward": 5,
+      "backward": 0,
+      "boolean": "new",
+      "target": null
+    }
+  ],
+  "outputs": [
+    "arc_body"
+  ],
+  "partial": false,
+  "warnings": []
+}

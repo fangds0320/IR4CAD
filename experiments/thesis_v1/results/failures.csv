@@ -1,0 +1,16 @@
+﻿suite,stratum,backend,category,count
+test_rule,augmented,cadquery,unsupported_axis_or_topology,118
+test_rule,augmented,cadquery,unsupported_Ext,1
+test_rule,augmented,cadquery,unsupported_feature_limits,1
+test_rule,augmented,freecad,unsupported_axis_or_topology,118
+test_rule,augmented,freecad,unsupported_Ext,1
+test_rule,augmented,freecad,unsupported_feature_limits,1
+test_rule,manual,cadquery,unsupported_axis_or_topology,94
+test_rule,manual,cadquery,solid_or_boolean_failure,2
+test_rule,manual,cadquery,unsupported_feature_limits,2
+test_rule,manual,freecad,unsupported_axis_or_topology,94
+test_rule,manual,freecad,unsupported_feature_limits,2
+validation_rule,augmented,cadquery,unsupported_axis_or_topology,20
+validation_rule,augmented,freecad,unsupported_axis_or_topology,20
+validation_rule,manual,cadquery,unsupported_axis_or_topology,15
+validation_rule,manual,freecad,unsupported_axis_or_topology,15
