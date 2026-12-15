@@ -1,6 +1,6 @@
 {
   "protocol": {
-    "protocol": "thesis_v1",
+    "protocol": "current_20261213_regression",
     "seed": 20261207,
     "mesh_seed": 42,
     "mesh_samples": 5000,
@@ -25,9 +25,11 @@
     "backend_timeout_seconds": 60,
     "selection": "SHA256(seed|split|stratum|official_id), smallest hashes; no success-based replacement",
     "weighting": "report strata separately; balanced pooled rate is not the population rate",
-    "reference_frame": "unaltered upstream coordinates, no centering/scaling/ICP; normalized length mapped 1:1"
+    "reference_frame": "unaltered upstream coordinates, no centering/scaling/ICP; normalized length mapped 1:1",
+    "test_disclosure": "Same previously inspected test IDs as thesis_v1; this run is a software regression, not an unseen generalization test.",
+    "llm_scope": "Optional constrained planning with BREP-gated adoption; rule run uses no model API."
   },
-  "environment_fingerprint": "b69f784edd120d6be8492ceecd47aed27a428c9725c056637297905026934d5b",
+  "environment_fingerprint": "9284e7b5b2250b71995d5b672ab22d0f0b6270a77b994089ff2b00de6b9a0450",
   "statistics": [
     {
       "suite": "analytic_rule",
@@ -57,10 +59,10 @@
       "partial_outputs": 0,
       "backend_seconds_successful": {
         "n": 26,
-        "mean": 0.024485053846197282,
-        "median": 0.026240449999932025,
-        "p95": 0.035768975000110004,
-        "max": 0.038530000000719156
+        "mean": 0.08263263076906487,
+        "median": 0.07398864999959187,
+        "p95": 0.1594452750000528,
+        "max": 0.18618749999950523
       },
       "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
     },
@@ -92,10 +94,10 @@
       "partial_outputs": 0,
       "backend_seconds_successful": {
         "n": 26,
-        "mean": 0.35255656923079814,
-        "median": 0.34737574999962817,
-        "p95": 0.40789005000033285,
-        "max": 0.4203085999997711
+        "mean": 1.631475153846203,
+        "median": 1.4737386500000866,
+        "p95": 2.834890374999304,
+        "max": 2.8948624999993626
       },
       "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
     },
@@ -197,10 +199,10 @@
       "partial_outputs": 0,
       "backend_seconds_successful": {
         "n": 22,
-        "mean": 0.2678923227271794,
-        "median": 0.04825409999966723,
-        "p95": 0.16890949499929772,
-        "max": 4.526673899999878
+        "mean": 0.6727807090906439,
+        "median": 0.11963209999976243,
+        "p95": 0.5380391499992583,
+        "max": 11.258321199999045
       },
       "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
     },
@@ -232,10 +234,10 @@
       "partial_outputs": 0,
       "backend_seconds_successful": {
         "n": 24,
-        "mean": 0.6217137791666877,
-        "median": 0.42383749999999054,
-        "p95": 0.9407902249995911,
-        "max": 4.4990060000000085
+        "mean": 1.8951068416666506,
+        "median": 1.42952675000015,
+        "p95": 3.696469800000975,
+        "max": 12.247264300000097
       },
       "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
     },
@@ -337,10 +339,10 @@
       "partial_outputs": 0,
       "backend_seconds_successful": {
         "n": 5,
-        "mean": 0.05162752000032924,
-        "median": 0.043835800000124436,
-        "p95": 0.09872306000015668,
-        "max": 0.10919800000010582
+        "mean": 0.18973212000018974,
+        "median": 0.18765130000065255,
+        "p95": 0.3299336000010953,
+        "max": 0.34528190000128234
       },
       "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
     },
@@ -372,10 +374,10 @@
       "partial_outputs": 0,
       "backend_seconds_successful": {
         "n": 5,
-        "mean": 0.451972139999998,
-        "median": 0.35000140000011015,
-        "p95": 0.7522825800002464,
-        "max": 0.821873300000334
+        "mean": 1.561660219999976,
+        "median": 1.4229453000007197,
+        "p95": 2.180435899999793,
+        "max": 2.340403199999855
       },
       "note": "Wilson intervals are descriptive binomial approximations, not finite-population exact intervals"
     }
@@ -558,7 +560,7 @@
       "full_execution": true,
       "metric": "chamfer_squared_normalized",
       "n": 22,
-      "mean": 7.853107624555387e-05,
+      "mean": 7.855777554527686e-05,
       "median": 8.307211768765284e-05,
       "p95": 0.00011813953261771789,
       "max": 0.00012127508977939818
@@ -571,7 +573,7 @@
       "full_execution": true,
       "metric": "hausdorff_sampled_normalized",
       "n": 22,
-      "mean": 0.026753981280405247,
+      "mean": 0.026722058925110353,
       "median": 0.028006832906183304,
       "p95": 0.034410425773731566,
       "max": 0.034688532390250874
@@ -584,8 +586,8 @@
       "full_execution": true,
       "metric": "volume_relative_error",
       "n": 22,
-      "mean": 4.957047733049836e-16,
-      "median": 1.6472139308105107e-16,
+      "mean": 4.861760338783933e-16,
+      "median": 1.6046282054641085e-16,
       "p95": 2.5634370958137434e-15,
       "max": 5.209262406056335e-15
     },
@@ -597,7 +599,7 @@
       "full_execution": true,
       "metric": "chamfer_squared_normalized",
       "n": 22,
-      "mean": 7.933323643661317e-05,
+      "mean": 7.932511810907604e-05,
       "median": 8.50637451394438e-05,
       "p95": 0.00011670555342998042,
       "max": 0.00012298011495185567
@@ -662,8 +664,8 @@
       "full_execution": true,
       "metric": "volume_relative_error",
       "n": 6,
-      "mean": 8.03200855185266e-06,
-      "median": 1.8098396994823466e-12,
+      "mean": 8.032008551817722e-06,
+      "median": 1.809734883348654e-12,
       "p95": 3.6144033715497e-05,
       "max": 4.8192044030753384e-05
     },
@@ -1074,6 +1076,489 @@
       "count": 15
     }
   ],
+  "failure_analysis": {
+    "funnel": [
+      {
+        "suite": "analytic_rule",
+        "stratum": "analytic",
+        "backend": "cadquery",
+        "attempted": 26,
+        "decoded": 26,
+        "reconstructed": 26,
+        "geometrically_valid": 26,
+        "reference_evaluated": 24,
+        "reference_passed": 24,
+        "reference_failed": 0,
+        "valid_reference_not_evaluated": 2,
+        "decode_unknown": 0,
+        "decode_failure_rate": 0.0,
+        "reconstruct_failure_rate": 0.0,
+        "invalid_geometry_rate": 0.0,
+        "reference_failure_rate": 0.0,
+        "end_to_end_rate": 0.9230769230769231
+      },
+      {
+        "suite": "analytic_rule",
+        "stratum": "analytic",
+        "backend": "freecad",
+        "attempted": 26,
+        "decoded": 26,
+        "reconstructed": 26,
+        "geometrically_valid": 26,
+        "reference_evaluated": 24,
+        "reference_passed": 24,
+        "reference_failed": 0,
+        "valid_reference_not_evaluated": 2,
+        "decode_unknown": 0,
+        "decode_failure_rate": 0.0,
+        "reconstruct_failure_rate": 0.0,
+        "invalid_geometry_rate": 0.0,
+        "reference_failure_rate": 0.0,
+        "end_to_end_rate": 0.9230769230769231
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "augmented",
+        "backend": "cadquery",
+        "attempted": 120,
+        "decoded": 0,
+        "reconstructed": 0,
+        "geometrically_valid": 0,
+        "reference_evaluated": 0,
+        "reference_passed": 0,
+        "reference_failed": 0,
+        "valid_reference_not_evaluated": 0,
+        "decode_unknown": 0,
+        "decode_failure_rate": 1.0,
+        "reconstruct_failure_rate": 0.0,
+        "invalid_geometry_rate": 0.0,
+        "reference_failure_rate": 0.0,
+        "end_to_end_rate": 0.0
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "augmented",
+        "backend": "freecad",
+        "attempted": 120,
+        "decoded": 0,
+        "reconstructed": 0,
+        "geometrically_valid": 0,
+        "reference_evaluated": 0,
+        "reference_passed": 0,
+        "reference_failed": 0,
+        "valid_reference_not_evaluated": 0,
+        "decode_unknown": 0,
+        "decode_failure_rate": 1.0,
+        "reconstruct_failure_rate": 0.0,
+        "invalid_geometry_rate": 0.0,
+        "reference_failure_rate": 0.0,
+        "end_to_end_rate": 0.0
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "cadquery",
+        "attempted": 120,
+        "decoded": 24,
+        "reconstructed": 22,
+        "geometrically_valid": 22,
+        "reference_evaluated": 6,
+        "reference_passed": 5,
+        "reference_failed": 1,
+        "valid_reference_not_evaluated": 16,
+        "decode_unknown": 0,
+        "decode_failure_rate": 0.8,
+        "reconstruct_failure_rate": 0.016666666666666666,
+        "invalid_geometry_rate": 0.0,
+        "reference_failure_rate": 0.008333333333333333,
+        "end_to_end_rate": 0.041666666666666664
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "freecad",
+        "attempted": 120,
+        "decoded": 24,
+        "reconstructed": 24,
+        "geometrically_valid": 24,
+        "reference_evaluated": 7,
+        "reference_passed": 5,
+        "reference_failed": 2,
+        "valid_reference_not_evaluated": 17,
+        "decode_unknown": 0,
+        "decode_failure_rate": 0.8,
+        "reconstruct_failure_rate": 0.0,
+        "invalid_geometry_rate": 0.0,
+        "reference_failure_rate": 0.016666666666666666,
+        "end_to_end_rate": 0.041666666666666664
+      },
+      {
+        "suite": "validation_rule",
+        "stratum": "augmented",
+        "backend": "cadquery",
+        "attempted": 20,
+        "decoded": 0,
+        "reconstructed": 0,
+        "geometrically_valid": 0,
+        "reference_evaluated": 0,
+        "reference_passed": 0,
+        "reference_failed": 0,
+        "valid_reference_not_evaluated": 0,
+        "decode_unknown": 0,
+        "decode_failure_rate": 1.0,
+        "reconstruct_failure_rate": 0.0,
+        "invalid_geometry_rate": 0.0,
+        "reference_failure_rate": 0.0,
+        "end_to_end_rate": 0.0
+      },
+      {
+        "suite": "validation_rule",
+        "stratum": "augmented",
+        "backend": "freecad",
+        "attempted": 20,
+        "decoded": 0,
+        "reconstructed": 0,
+        "geometrically_valid": 0,
+        "reference_evaluated": 0,
+        "reference_passed": 0,
+        "reference_failed": 0,
+        "valid_reference_not_evaluated": 0,
+        "decode_unknown": 0,
+        "decode_failure_rate": 1.0,
+        "reconstruct_failure_rate": 0.0,
+        "invalid_geometry_rate": 0.0,
+        "reference_failure_rate": 0.0,
+        "end_to_end_rate": 0.0
+      },
+      {
+        "suite": "validation_rule",
+        "stratum": "manual",
+        "backend": "cadquery",
+        "attempted": 20,
+        "decoded": 5,
+        "reconstructed": 5,
+        "geometrically_valid": 5,
+        "reference_evaluated": 5,
+        "reference_passed": 5,
+        "reference_failed": 0,
+        "valid_reference_not_evaluated": 0,
+        "decode_unknown": 0,
+        "decode_failure_rate": 0.75,
+        "reconstruct_failure_rate": 0.0,
+        "invalid_geometry_rate": 0.0,
+        "reference_failure_rate": 0.0,
+        "end_to_end_rate": 0.25
+      },
+      {
+        "suite": "validation_rule",
+        "stratum": "manual",
+        "backend": "freecad",
+        "attempted": 20,
+        "decoded": 5,
+        "reconstructed": 5,
+        "geometrically_valid": 5,
+        "reference_evaluated": 5,
+        "reference_passed": 5,
+        "reference_failed": 0,
+        "valid_reference_not_evaluated": 0,
+        "decode_unknown": 0,
+        "decode_failure_rate": 0.75,
+        "reconstruct_failure_rate": 0.0,
+        "invalid_geometry_rate": 0.0,
+        "reference_failure_rate": 0.0,
+        "end_to_end_rate": 0.25
+      }
+    ],
+    "layer_breakdown": [
+      {
+        "suite": "analytic_rule",
+        "stratum": "analytic",
+        "backend": "cadquery",
+        "samples": 26,
+        "ok": 24,
+        "reference_not_evaluated": 2
+      },
+      {
+        "suite": "analytic_rule",
+        "stratum": "analytic",
+        "backend": "freecad",
+        "samples": 26,
+        "ok": 24,
+        "reference_not_evaluated": 2
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "augmented",
+        "backend": "cadquery",
+        "samples": 120,
+        "decode": 120
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "augmented",
+        "backend": "freecad",
+        "samples": 120,
+        "decode": 120
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "cadquery",
+        "samples": 120,
+        "decode": 96,
+        "ok": 5,
+        "reconstruct": 2,
+        "reference_mismatch": 1,
+        "reference_not_evaluated": 16
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "freecad",
+        "samples": 120,
+        "decode": 96,
+        "ok": 5,
+        "reference_mismatch": 2,
+        "reference_not_evaluated": 17
+      },
+      {
+        "suite": "validation_rule",
+        "stratum": "augmented",
+        "backend": "cadquery",
+        "samples": 20,
+        "decode": 20
+      },
+      {
+        "suite": "validation_rule",
+        "stratum": "augmented",
+        "backend": "freecad",
+        "samples": 20,
+        "decode": 20
+      },
+      {
+        "suite": "validation_rule",
+        "stratum": "manual",
+        "backend": "cadquery",
+        "samples": 20,
+        "decode": 15,
+        "ok": 5
+      },
+      {
+        "suite": "validation_rule",
+        "stratum": "manual",
+        "backend": "freecad",
+        "samples": 20,
+        "decode": 15,
+        "ok": 5
+      }
+    ],
+    "failure_reasons": [
+      {
+        "suite": "analytic_rule",
+        "stratum": "analytic",
+        "backend": "cadquery",
+        "layer": "reference_not_evaluated",
+        "category": "ok",
+        "count": 2
+      },
+      {
+        "suite": "analytic_rule",
+        "stratum": "analytic",
+        "backend": "freecad",
+        "layer": "reference_not_evaluated",
+        "category": "ok",
+        "count": 2
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "augmented",
+        "backend": "cadquery",
+        "layer": "decode",
+        "category": "unsupported_Ext",
+        "count": 1
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "augmented",
+        "backend": "cadquery",
+        "layer": "decode",
+        "category": "unsupported_axis_or_topology",
+        "count": 118
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "augmented",
+        "backend": "cadquery",
+        "layer": "decode",
+        "category": "unsupported_feature_limits",
+        "count": 1
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "augmented",
+        "backend": "freecad",
+        "layer": "decode",
+        "category": "unsupported_Ext",
+        "count": 1
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "augmented",
+        "backend": "freecad",
+        "layer": "decode",
+        "category": "unsupported_axis_or_topology",
+        "count": 118
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "augmented",
+        "backend": "freecad",
+        "layer": "decode",
+        "category": "unsupported_feature_limits",
+        "count": 1
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "cadquery",
+        "layer": "decode",
+        "category": "unsupported_axis_or_topology",
+        "count": 94
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "cadquery",
+        "layer": "decode",
+        "category": "unsupported_feature_limits",
+        "count": 2
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "cadquery",
+        "layer": "reconstruct",
+        "category": "solid_or_boolean_failure",
+        "count": 2
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "cadquery",
+        "layer": "reference_mismatch",
+        "category": "ok",
+        "count": 1
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "cadquery",
+        "layer": "reference_not_evaluated",
+        "category": "ok",
+        "count": 16
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "freecad",
+        "layer": "decode",
+        "category": "unsupported_axis_or_topology",
+        "count": 94
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "freecad",
+        "layer": "decode",
+        "category": "unsupported_feature_limits",
+        "count": 2
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "freecad",
+        "layer": "reference_mismatch",
+        "category": "ok",
+        "count": 2
+      },
+      {
+        "suite": "test_rule",
+        "stratum": "manual",
+        "backend": "freecad",
+        "layer": "reference_not_evaluated",
+        "category": "ok",
+        "count": 17
+      },
+      {
+        "suite": "validation_rule",
+        "stratum": "augmented",
+        "backend": "cadquery",
+        "layer": "decode",
+        "category": "unsupported_axis_or_topology",
+        "count": 20
+      },
+      {
+        "suite": "validation_rule",
+        "stratum": "augmented",
+        "backend": "freecad",
+        "layer": "decode",
+        "category": "unsupported_axis_or_topology",
+        "count": 20
+      },
+      {
+        "suite": "validation_rule",
+        "stratum": "manual",
+        "backend": "cadquery",
+        "layer": "decode",
+        "category": "unsupported_axis_or_topology",
+        "count": 15
+      },
+      {
+        "suite": "validation_rule",
+        "stratum": "manual",
+        "backend": "freecad",
+        "layer": "decode",
+        "category": "unsupported_axis_or_topology",
+        "count": 15
+      }
+    ],
+    "high_tail": {
+      "backend": "freecad",
+      "metric": "symmetric_difference_relative_volume",
+      "quantile": 0.95,
+      "threshold": null,
+      "thresholds": [
+        {
+          "suite": "test_rule",
+          "stratum": "manual",
+          "n": 7,
+          "p95": 0.2922279713943989
+        },
+        {
+          "suite": "validation_rule",
+          "stratum": "manual",
+          "n": 5,
+          "p95": 0.0
+        }
+      ],
+      "count": 1,
+      "samples": [
+        {
+          "suite": "test_rule",
+          "stratum": "manual",
+          "id": "0101/100002728",
+          "reference_type": "official_step_reference",
+          "symmetric_difference_relative_volume": 0.4174685305634274,
+          "volume_relative_error": 0.49331056464764034,
+          "bbox_relative_error": 1.2480611995650234e-07,
+          "hausdorff_sampled_normalized": null,
+          "threshold_p95": 0.2922279713943989,
+          "multiple_of_p95": 1.4285714285714302
+        }
+      ],
+      "explanation": "P95 is computed separately per suite and stratum using official STEP comparisons only. Small-N tails are descriptive, not evidence of a backend defect."
+    }
+  },
   "not_run": [],
   "complete_receipts": true,
   "llm_result_available": false,
@@ -1085,12 +1570,5 @@
     "finite mesh sampling has nonzero self-distance; coarse upstream STL causes extra error",
     "no LLM/multi-agent result unless actually called",
     "post-test engineering changes require a new protocol/output and disclosure"
-  ],
-  "supplementary": {
-    "artifact": "SUPPLEMENTARY.md",
-    "source": "runs/thesis_v1/supplementary/metric_stability.json",
-    "same_seed_repeatable": true,
-    "native_freecad_edit_passed": true,
-    "not_in_primary_whucad_metrics": true
-  }
+  ]
 }

@@ -13,10 +13,6 @@ from pathlib import Path
 from ..errors import UnsupportedFeature
 from ..schema import CADDocument, Extrude, Finish, Revolve
 
-STRAIGHT = "line"
-CURVED = "circle"
-
-
 class ModelingStep:
     def __init__(self, **fields):
         self.__dict__.update(fields)
@@ -40,50 +36,6 @@ def _curve_entry(shape_id, curve, loop_index):
         "radius": curve.radius if curve.kind == "circle" else None,
     }
     return entry
-
-
-def _is_straight(curve, tolerance):
-    if curve["kind"] == "line":
-        return True
-    if curve["kind"] == "circle":
-        return False
-    cross = (curve["end"][0] - curve["start"][0]) * (curve["mid"][1] - curve["start"][1]) - (
-        curve["end"][1] - curve["start"][1]
-    ) * (curve["mid"][0] - curve["start"][0])
-    return abs(cross) <= tolerance
-
-
-def _neutral_selection(target_step, selector, note):
-    if selector.axis is not None or selector.position is not None:
-        raise UnsupportedFeature(
-            f"{note}: positional edge selection needs a real topology matcher; refusing to guess indices"
-        )
-    if selector.geometry == "any":
-        return {
-            "kind": "sketch_edges",
-            "geometry": "any",
-            "tolerance": selector.tolerance,
-            "expected_count": selector.expected_count,
-            "matches": "all",
-        }
-    matches = []
-    for loop in target_step.edges:
-        for curve in loop["curves"]:
-            polarity = STRAIGHT if _is_straight(curve, selector.tolerance) else CURVED
-            if polarity == selector.geometry:
-                matches.append({"loop": loop["index"], "shape_id": curve["shape_id"]})
-    if len(matches) != selector.expected_count:
-        raise UnsupportedFeature(
-            f"{note}: selector {selector.geometry!r} matched {len(matches)} sketch edges but "
-            f"expected {selector.expected_count}; refusing to guess"
-        )
-    return {
-        "kind": "sketch_edges",
-        "geometry": selector.geometry,
-        "tolerance": selector.tolerance,
-        "expected_count": selector.expected_count,
-        "matches": matches,
-    }
 
 
 def build_steps(doc: CADDocument):
@@ -158,7 +110,7 @@ def build_steps(doc: CADDocument):
             if op.target not in solid_steps:
                 raise UnsupportedFeature(f"{op.id}: finish on a non-solid or finish feature is not implemented")
             target_step = next(s for s in steps if s.id == op.target)
-            selection = _neutral_selection(target_step, op.selector, op.id)
+            selection = op.selector.model_dump(mode="json")
             steps.append(
                 ModelingStep(
                     id=op.id,
@@ -177,14 +129,11 @@ def build_steps(doc: CADDocument):
 
 def compiler_registry():
     from .cadquery import compile_cadquery
-    from .com import compile_com
     from .freecad import compile_freecad
 
     return {
         "cadquery": compile_cadquery,
         "freecad": compile_freecad,
-        "sw_api": lambda doc, steps: compile_com(doc, steps, platform="sw_api"),
-        "inventor_api": lambda doc, steps: compile_com(doc, steps, platform="inventor_api"),
     }
 
 
@@ -210,91 +159,49 @@ def codegen_ir(doc: CADDocument, platforms, steps=None):
 FILE_NAMES = {
     "cadquery": "{base}.cq.py",
     "freecad": "{base}.FCMacro",
-    "sw_api": "{base}.sw.py",
-    "inventor_api": "{base}.inventor.py",
 }
 
 
 def step_from_plan(step, proposal, topology, steps=None):
-    """Rebuild a neutral step from an LLM proposal, keeping geometry authoritative.
-
-    Only selection-bearing steps (fillet/chamfer) can change; their plan entry
-    must resolve every topology node to a sketch edge that already exists. Numeric
-    parameters are taken from the deterministic step, never from the proposal.
-    """
+    """Only geometric selectors may change; all other semantics are locked."""
     from ..errors import IR4CADError
+    from ..schema import EdgeSelector
 
-    if step.kind not in ("fillet", "chamfer"):
-        for key in ("forward", "backward", "angle", "boolean", "target", "profile"):
-            if key in proposal and proposal[key] is not step.__dict__.get(key):
-                raise IR4CADError(f"LLM changed locked parameter {key!r} on step {step.id}")
-        return step
+    locked = step.to_dict()
+    locked["profile"] = locked.get("sketch")
+    locked["angle"] = locked.get("angle_rad")
+    for key, value in proposal.items():
+        if key in ("selection",):
+            continue
+        if key not in locked or value != locked[key]:
+            raise IR4CADError(f"LLM changed locked parameter {key!r} on step {step.id}")
     nodes = [n for n in topology if n.get("step_id") == step.id]
-    if not nodes:
-        raise IR4CADError(f"LLM offered no topology for {step.id}; cannot select an edge")
-    edges_by_shape = {
-        curve["shape_id"]: (loop, curve)
-        for loop in step.edges
-        for curve in loop["curves"]
-    }
-    steps = steps or []
-    sketch_id = _sketch_of(step, steps) if steps else None
-    sketch_step = next((s for s in steps if s.id == sketch_id), None)
-    if sketch_step is None:
-        raise UnsupportedFeature(f"{step.id}: needs the sketch that owns the selected edge, but it was not provided")
-    matches = []
-    for node in nodes:
-        geometry = node.get("geometry") or {}
-        if geometry.get("kind") not in ("line", "arc"):
-            raise UnsupportedFeature(f"{step.id}: LLM topology kind {geometry.get('kind')!r} is not a sketch edge")
-        chosen = node.get("shape_id")
-        if chosen is None:
-            raise IR4CADError(
-                f"{step.id}: LLM named a geometric edge type but not which edge; "
-                "an anchored edge selection is required and none was given"
-            )
-        if chosen not in edges_by_shape:
-            raise IR4CADError(f"{step.id}: LLM selected unknown sketch edge {chosen!r}")
-        _loop, curve = edges_by_shape[chosen]
-        if geometry["kind"] == "line" and curve["kind"] != "line":
-            raise IR4CADError(f"{step.id}: LLM called {chosen} a line but it is a {curve['kind']}")
-        anchor = _world_anchor(sketch_step, curve, tolerance=node.get("tolerance", 1e-4))
-        matches.append({"shape_id": chosen, "kind": geometry["kind"], "anchor": anchor,
-                        "tolerance": node.get("tolerance", 1e-4)})
+    selection = proposal.get("selection")
+    if nodes:
+        if len(nodes) != 1 or selection is not None:
+            raise IR4CADError(f"ambiguous selection proposals for {step.id}")
+        selection = dict(nodes[0]["geometry"])
+        selection.pop("kind", None)
+    if selection is None:
+        return ModelingStep(**step.to_dict())
+    if step.kind not in ("fillet", "chamfer"):
+        raise IR4CADError("only finish operations have an edge selector")
+    try:
+        selector = EdgeSelector.model_validate(selection)
+    except ValueError as exc:
+        raise IR4CADError(f"invalid geometric selector: {exc}") from exc
+    if selector.expected_count != step.selection["expected_count"]:
+        raise IR4CADError("LLM changed the required edge count")
+    if selector.tolerance != step.selection["tolerance"]:
+        raise IR4CADError("LLM changed the edge matching tolerance")
     rebuilt = ModelingStep(**step.to_dict())
-    rebuilt.selection = {"kind": "plan_edges", "matches": matches, "source": "llm_plan"}
+    rebuilt.selection = selector.model_dump(mode="json")
     return rebuilt
 
 
-def _sketch_of(step, steps):
-    for candidate in steps:
-        if candidate.kind == "extrude" and step.source_step == candidate.id:
-            return candidate.sketch
-        if candidate.kind == "revolve" and step.source_step == candidate.id:
-            return candidate.sketch
-        if candidate.id == step.source_step and candidate.kind in ("fillet", "chamfer"):
-            return _sketch_of(candidate, steps)
-    raise UnsupportedFeature(f"{step.id}: cannot locate the sketch that owns the selected edge")
-
-
-def _world_anchor(sketch_step, curve, tolerance):
-    import numpy as np
-
-    origin = np.asarray(sketch_step.origin, dtype=float)
-    x_axis = np.asarray(sketch_step.x_axis, dtype=float)
-    x_axis = x_axis / np.linalg.norm(x_axis)
-    normal = np.asarray(sketch_step.normal, dtype=float)
-    normal = normal / np.linalg.norm(normal)
-    y_axis = np.cross(normal, x_axis)
-    if curve["kind"] == "circle":
-        center = origin + x_axis * curve["center"][0] + y_axis * curve["center"][1]
-        return [center.tolist(), (center + normal * curve["radius"]).tolist()]
-    start = origin + x_axis * curve["start"][0] + y_axis * curve["start"][1]
-    end = origin + x_axis * curve["end"][0] + y_axis * curve["end"][1]
-    return [start.tolist(), end.tolist()]
-
-
 def write_codegen(result, output, base="model"):
+    if Path(base).name != base or any(c in base for c in "/\\:"):
+        raise UnsupportedFeature("codegen base must be a filename, not a path")
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     written = []

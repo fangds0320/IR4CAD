@@ -1,0 +1,274 @@
+[
+  {
+    "case": "test_generated_geometry_matche0",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 79999.99999999999,
+    "generated_volume": 79999.99999999999,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche1",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 78429.20367320509,
+    "generated_volume": 78429.20367320509,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche10",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 14137.166941154072,
+    "generated_volume": 14137.166941154072,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche11",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 1.3194447360621936e-16,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 3000.0,
+    "generated_volume": 3000.0,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche12",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 18849.55592153876,
+    "generated_volume": 18849.55592153876,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche13",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 785.3981633974483,
+    "generated_volume": 785.3981633974483,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche14",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 79779.88194035618,
+    "generated_volume": 79779.88194035618,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche15",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 79490.66666666669,
+    "generated_volume": 79490.66666666669,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche2",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 14137.166941154072,
+    "generated_volume": 14137.166941154072,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche3",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 3000.0,
+    "generated_volume": 3000.0,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche4",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 18849.55592153876,
+    "generated_volume": 18849.55592153876,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche5",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 785.3981633974482,
+    "generated_volume": 785.3981633974482,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche6",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 79779.88194047332,
+    "generated_volume": 79779.88194047332,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche7",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 79490.66666666669,
+    "generated_volume": 79490.66666666669,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche8",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 79999.99999999999,
+    "generated_volume": 79999.99999999999,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  },
+  {
+    "case": "test_generated_geometry_matche9",
+    "passes": true,
+    "status": "ok",
+    "generated": {
+      "volume_relative_error": 0.0,
+      "area_relative_error": 0.0,
+      "bbox_relative_error": 0.0,
+      "solid_count_match": true,
+      "valid": true,
+      "symmetric_difference_relative_volume": 0.0
+    },
+    "tolerance": 1e-06,
+    "direct_volume": 78429.20367320509,
+    "generated_volume": 78429.20367320509,
+    "evidence": "Real generated-script execution compared with direct backend; detailed test temporaries are disposable."
+  }
+]

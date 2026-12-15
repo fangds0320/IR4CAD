@@ -1,33 +1,16 @@
-# Architecture
+# Development
 
-`importers.whucad`: pinned source decoder and command audit. `schema`: portable,
-strictly validated representation. `agents.llm`: optional structured LLM conversion
-and independent review with provenance guards. `backends.cadquery_backend`: headless
-OCCT baseline. `backends.freecad_runtime`: native parametric FreeCAD objects using its
-own bundled Python. `metrics`: reproducible property and sampled mesh comparisons.
-`pipeline` and `benchmark`: orchestration and denominators. `server`: read-only local
-result viewer. Importers/backend adapters can be replaced without changing IR.
+Use the project .venv and D-drive workspace. Install `.[cad,dev]` in a new checkout and provide FreeCAD for its integration tests.
 
-The rule mode is the reproducible core. LLM mode is optional, requires a configured
-OpenAI-compatible chat completions provider, and transmits the decoded sample to that
-provider. Do not put proprietary CAD data in prompts without authorization.
-Model-returned data is schema-validated and never executed as Python. Only locally
-implemented backend operations run. LLM numerical changes require independent
-reference meshes to establish improvement; passing schema checks alone is insufficient.
+- `schema.py`: strict portable source history.
+- `importers/whucad.py`: pinned source decoder; unsupported operations remain explicit.
+- `codegen/neutral.py`: normalized steps and locked-parameter validation.
+- `codegen/cadquery.py`, `freecad.py`: deterministic program emitters.
+- `codegen/verify.py`: subprocess execution, artifact persistence and direct-backend comparison.
+- `agents/llm.py`: optional proposal/review roles, dependency validation and BREP gate.
+- `pipeline.py`: accepted candidate outputs or explicit rule fallback.
+- `experiments.py`, `experiment_report.py`, `experiment_analysis.py`: frozen protocol and per-suite analysis.
 
-## Adding a backend
+Run `python -m pytest -q` and `python -m ruff check src tests scripts`. Tests cover both generated backends, actual native parameter edits, JSON planning, fallback, strict geometry mismatches, limited STEP inverse and metric semantics. FreeCAD tests skip if the runtime is absent.
 
-Implement a deterministic `run_backend` branch. Input: CADDocument v0.1; output:
-`backend_result.json`, `geometry.json`, `trace.json`, STEP, STL and optionally a native
-feature document. Fail with clear unsupported operation errors, do not flatten feature
-history silently. State `editable_native_history` accurately and include backend version.
-Add integration tests against analytic and WHUCAD real samples. Confirm that a second
-backend's agreement is not being used as a reference-ground-truth success claim.
-
-## Reproducibility
-
-Repository does not vendor external datasets, commercial CAD, Python virtualenvs or
-FreeCAD binaries. `fetch` pins a small upstream subset; full WHUCAD folders should be
-downloaded directly from the upstream source. API credentials belong in environment
-variables, never in the repository or results logs. Standard tests: `pytest -q`;
-`ruff check src tests`. Time-consuming model training is not part of this project.
+Do not claim generic topology matching or industrial COM support. Do not count mock-model tests as LLM experiments. Keep old frozen evidence outside the active result directory, and use a new output path after changing source.

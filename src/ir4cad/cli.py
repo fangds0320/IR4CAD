@@ -52,7 +52,7 @@ def main(argv=None):
     p.add_argument("--prefix", action="store_true")
     p.add_argument("--encoding", choices=["quantized", "continuous"], default="quantized")
     p.add_argument("--scale", type=float, default=1)
-    p = sub.add_parser("inverse", help="weak STEP/BREP to IR reconstruction (planar prismatic only)")
+    p = sub.add_parser("inverse", help="experimental STEP to IR (single polygonal prism, no holes)")
     p.add_argument("source")
     p.add_argument("--output", required=True)
     p = sub.add_parser("validate")
@@ -63,12 +63,12 @@ def main(argv=None):
     p.add_argument("source")
     p.add_argument("--backend", choices=["cadquery", "freecad"], required=True)
     p.add_argument("--output", required=True)
-    p = sub.add_parser("codegen", help="IR to platform modeling-step programs (CadQuery/FreeCAD/COM)")
+    p = sub.add_parser("codegen", help="IR to executable CadQuery/FreeCAD programs")
     p.add_argument("source")
     p.add_argument(
         "--platforms",
         nargs="+",
-        choices=["cadquery", "freecad", "sw_api", "inventor_api"],
+        choices=["cadquery", "freecad"],
         default=["cadquery", "freecad"],
     )
     p.add_argument("--output", required=True)

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-13",
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "74",
+    "time": "235.440",
+    "timestamp": "2026-12-13T14:05:14.164913+08:00",
+    "hostname": "Folie"
+  },
+  "ruff": "passed: src tests scripts",
+  "generated_program_cases": 16,
+  "live_llm_evaluated": false,
+  "scope": "Mock-client tests exercise adoption/fallback only; not live API results.",
+  "formal_regression": {
+    "samples": 306,
+    "backend_rows": 612,
+    "complete_receipts": true,
+    "live_llm_evaluated": false,
+    "previously_seen_test_ids": true
+  },
+  "viewer_html_sha256": "3578de503c2367fe328fc328975e8773d764f5b17315324da4621e3e61421bbf",
+  "viewer_note": "Viewer follows accepted_llm_plan candidate paths; web asset excluded from geometry-source fingerprint.",
+  "final_targeted_recheck": {
+    "passed": 42,
+    "failed": 0,
+    "seconds": 254.55,
+    "scope": "API, generated programs, accepted/fallback pipeline, STEP inverse, failure analysis"
+  }
+}

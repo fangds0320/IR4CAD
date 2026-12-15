@@ -1,6 +1,6 @@
 # IR4CAD 毕设实验结果（程序从原始回执生成）
 
-环境指纹：`b69f784edd120d6be8492ceecd47aed27a428c9725c056637297905026934d5b`。所有已选择样本保留在分母中；超时、下载或转换失败不删除、不补抽。
+环境指纹：`9284e7b5b2250b71995d5b672ab22d0f0b6270a77b994089ff2b00de6b9a0450`。所有已选择样本保留在分母中；超时、下载或转换失败不删除、不补抽。
 
 ## 1. 数据与评价口径
 
@@ -77,7 +77,7 @@
 | test_rule | manual | cadquery | cross_backend_consistency | True | bbox_relative_error | 22 | 2.604e-17 | 1.024e-16 | 0.03622 |
 | test_rule | manual | cadquery | cross_backend_consistency | True | chamfer_squared_normalized | 22 | 8.307e-05 | 0.0001181 | 0.0001213 |
 | test_rule | manual | cadquery | cross_backend_consistency | True | hausdorff_sampled_normalized | 22 | 0.02801 | 0.03441 | 0.03469 |
-| test_rule | manual | cadquery | cross_backend_consistency | True | volume_relative_error | 22 | 1.647e-16 | 2.563e-15 | 5.209e-15 |
+| test_rule | manual | cadquery | cross_backend_consistency | True | volume_relative_error | 22 | 1.605e-16 | 2.563e-15 | 5.209e-15 |
 | test_rule | manual | cadquery | external_reference | True | chamfer_squared_normalized | 22 | 8.506e-05 | 0.0001167 | 0.000123 |
 | test_rule | manual | cadquery | external_reference | True | hausdorff_sampled_normalized | 22 | 0.02903 | 0.03441 | 0.03516 |
 | test_rule | manual | cadquery | official_step_reference | True | area_relative_error | 6 | 1.406e-12 | 1.897e-05 | 2.53e-05 |
@@ -128,6 +128,63 @@
 | validation_rule | manual | cadquery | unsupported_axis_or_topology | 15 |
 | validation_rule | manual | freecad | unsupported_axis_or_topology | 15 |
 
+### 6.1 分层失败漏斗（解码 → 重构 → 几何等价）
+
+失败不是单一"跑不通"：解码拒绝、后端拒绝/崩溃、几何不一致属于不同层，需分开计数与解释。
+
+| 层 | 后端 | 尝试 | 解码成功 | 完整重构 | 参考比较通过 | 解码失败率 | 重构失败率 | 参考不一致率 | 端到端成功率 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| analytic_rule / analytic | cadquery | 26 | 26 | 26 | 24 | 0.0% | 0.0% | 0.0% | 92.3% |
+| analytic_rule / analytic | freecad | 26 | 26 | 26 | 24 | 0.0% | 0.0% | 0.0% | 92.3% |
+| test_rule / augmented | cadquery | 120 | 0 | 0 | 0 | 100.0% | 0.0% | 0.0% | 0.0% |
+| test_rule / augmented | freecad | 120 | 0 | 0 | 0 | 100.0% | 0.0% | 0.0% | 0.0% |
+| test_rule / manual | cadquery | 120 | 24 | 22 | 5 | 80.0% | 1.7% | 0.8% | 4.2% |
+| test_rule / manual | freecad | 120 | 24 | 24 | 5 | 80.0% | 0.0% | 1.7% | 4.2% |
+| validation_rule / augmented | cadquery | 20 | 0 | 0 | 0 | 100.0% | 0.0% | 0.0% | 0.0% |
+| validation_rule / augmented | freecad | 20 | 0 | 0 | 0 | 100.0% | 0.0% | 0.0% | 0.0% |
+| validation_rule / manual | cadquery | 20 | 5 | 5 | 5 | 75.0% | 0.0% | 0.0% | 25.0% |
+| validation_rule / manual | freecad | 20 | 5 | 5 | 5 | 75.0% | 0.0% | 0.0% | 25.0% |
+
+### 6.2 各层失败原因分布
+
+| 层 | 后端 | 层 | 类别 | 数量 |
+|---|---|---|---|---:|
+| analytic_rule / analytic | cadquery | reference_not_evaluated | ok | 2 |
+| analytic_rule / analytic | freecad | reference_not_evaluated | ok | 2 |
+| test_rule / augmented | cadquery | decode | unsupported_Ext | 1 |
+| test_rule / augmented | cadquery | decode | unsupported_axis_or_topology | 118 |
+| test_rule / augmented | cadquery | decode | unsupported_feature_limits | 1 |
+| test_rule / augmented | freecad | decode | unsupported_Ext | 1 |
+| test_rule / augmented | freecad | decode | unsupported_axis_or_topology | 118 |
+| test_rule / augmented | freecad | decode | unsupported_feature_limits | 1 |
+| test_rule / manual | cadquery | decode | unsupported_axis_or_topology | 94 |
+| test_rule / manual | cadquery | decode | unsupported_feature_limits | 2 |
+| test_rule / manual | cadquery | reconstruct | solid_or_boolean_failure | 2 |
+| test_rule / manual | cadquery | reference_mismatch | ok | 1 |
+| test_rule / manual | cadquery | reference_not_evaluated | ok | 16 |
+| test_rule / manual | freecad | decode | unsupported_axis_or_topology | 94 |
+| test_rule / manual | freecad | decode | unsupported_feature_limits | 2 |
+| test_rule / manual | freecad | reference_mismatch | ok | 2 |
+| test_rule / manual | freecad | reference_not_evaluated | ok | 17 |
+| validation_rule / augmented | cadquery | decode | unsupported_axis_or_topology | 20 |
+| validation_rule / augmented | freecad | decode | unsupported_axis_or_topology | 20 |
+| validation_rule / manual | cadquery | decode | unsupported_axis_or_topology | 15 |
+| validation_rule / manual | freecad | decode | unsupported_axis_or_topology | 15 |
+
+### 6.3 Freecad 对称差高尾样本（≥ P95）
+
+指标 `symmetric_difference_relative_volume`，分位 `0.95`，按实验套件和数据层分别计算阈值，共 1 个样本。
+
+P95 is computed separately per suite and stratum using official STEP comparisons only. Small-N tails are descriptive, not evidence of a backend defect.
+
+| 样本 | 层 | 参考 | 对称差 | 体积误差 | 包围盒误差 | 采样 Hausdorff | 是 P95 的倍数 |
+|---|---|---|---:|---:|---:|---:|---:|
+| test_rule / 0101/100002728 | manual | official_step_reference | 0.4175 | 0.4933 | 1.248e-07 | — | 1.429 |
+
+端到端通过率为参考比较通过数/全部尝试数；未评价不算通过，也不等同于几何错误。验证集和测试集按 suite 分开。
+
+每个高尾样本需逐个查看其布尔历史/重建序列，再判断是 FreeCAD 特有缺陷还是共享前端误差被放大。
+
 高级特征/拓扑选择无法解析时显式拒绝，不能通过删除特征伪装成完整重构。
 
 ## 7. 结论与不能声称的内容
@@ -137,12 +194,15 @@
 - 与作者 STEP 的属性与对称差体积一致，比单纯跨后端一致更有说服力，但不证明原生参数约束或命名拓扑完全一致。
 - 工业 CAD COM 适配与完整拓扑匹配尚未完成；是否满足多平台验收需导师确认。
 - 大模型/多智能体未实际调用时，不给出其效果、优越性、token 消耗或消融结论。
-- 当前可选 LLM 工作流接收规则解码后的 IR，属于规范化/审查，不是未经规则辅助的原始序列翻译。
+- 可选 LLM 工作流不再重写 IR，而是基于确定性中性序列规划平台建模序列与几何拓扑选择；草稿只有在回跑后与确定性结果几何一致才会被采纳，否则整体丢弃。
+- LLM 路径不执行模型生成的 Python：模型只返回 JSON，由平台编译器转成原生脚本。
 - 规则方法没有学习训练过程；validation 用于工程检查，test 结果不得用于事后挑选阈值或无披露地改代码。
 - 时间统计在本机有限并发下测得，不作为跨机器或 API 公平耗时比较。
 
 尚无执行回执的样本数：0。
 
+本轮沿用已查看过的 WHUCAD 测试样本，属于软件回归验证，不作为新的未见测试。
+
 原始证据位于每个样本的 job.json、receipt.json、summary.json、IR、几何文件与日志。
 统计表见 per_sample.csv、geometry_metrics.csv、feature_coverage.csv、failures.csv 与 results.json。
-采样指标底噪/扰动检验及一次原生参数编辑检验已作为独立诊断运行，见 `SUPPLEMENTARY.md`；不计入 WHUCAD 主要结果。
+采样指标底噪/扰动检验及原生参数编辑检验由附加脚本写入 supplementary 目录，未运行不得声称完成。

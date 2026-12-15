@@ -71,7 +71,7 @@ def property_pass(comp, tolerances):
 
 
 def report(protocol=PROTOCOL, output=None):
-    protocol, output = Path(protocol), Path(output or ROOT / 'runs/thesis_v1')
+    protocol, output = Path(protocol), Path(output or ROOT / 'runs/current')
     dest = output / 'report'
     dest.mkdir(parents=True, exist_ok=True)
     manifest, config = read_json(protocol / 'manifest.json'), read_json(protocol / 'config.json')
@@ -143,7 +143,10 @@ def report(protocol=PROTOCOL, output=None):
                        'cross_evaluated': bool(cross),
                        'cross_properties_pass': valid and property_pass(cross, properties_only),
                        'worker_seconds': receipt.get('seconds'), 'backend_seconds': result.get('seconds'),
-                       'decode_failed': bool(receipt.get('decode_failed', False)),
+                       'decode_failed': bool(first) or receipt.get('decode_failed', False),
+                       'decode_status': (read_json(sample_dir / 'input_status.json').get('status')
+                                         if (sample_dir / 'input_status.json').exists()
+                                         else ('unresolved' if first else 'decoded' if decoded else 'unknown')),
                        'volume': geometry.get('volume'), 'solid_count': geometry.get('solid_count'),
                        'failure_category': category, 'error': error,
                        'evaluation_error_count': len(summary.get('evaluation_errors', []))}
@@ -259,29 +262,29 @@ def report(protocol=PROTOCOL, output=None):
         text.append(f"| {f['suite']} | {f['stratum']} | {f['backend']} | {f['category']} | {f['count']} |")
     text += ['', '### 6.1 分层失败漏斗（解码 → 重构 → 几何等价）', '',
              '失败不是单一"跑不通"：解码拒绝、后端拒绝/崩溃、几何不一致属于不同层，需分开计数与解释。', '',
-             '| 层 | 后端 | 尝试 | 解码成功 | 完整重构 | 几何有效 | 解码失败率 | 重构失败率 | 几何失败率 | 端到端成功率 |',
+             '| 层 | 后端 | 尝试 | 解码成功 | 完整重构 | 参考比较通过 | 解码失败率 | 重构失败率 | 参考不一致率 | 端到端成功率 |',
              '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     for item in analysis['funnel']:
-        text.append(f"| {item['stratum']} | {item['backend']} | {item['attempted']} | {item['decoded']} | "
-                    f"{item['reconstructed']} | {item['geometrically_valid']} | "
+        text.append(f"| {item['suite']} / {item['stratum']} | {item['backend']} | {item['attempted']} | {item['decoded']} | "
+                    f"{item['reconstructed']} | {item['reference_passed']} | "
                     f"{_pct(item['decode_failure_rate'])} | {_pct(item['reconstruct_failure_rate'])} | "
-                    f"{_pct(item['geometry_failure_rate'])} | {_pct(item['end_to_end_rate'])} |")
+                    f"{_pct(item['reference_failure_rate'])} | {_pct(item['end_to_end_rate'])} |")
     text += ['', '### 6.2 各层失败原因分布', '',
              '| 层 | 后端 | 层 | 类别 | 数量 |', '|---|---|---|---|---:|']
     for item in analysis['failure_reasons']:
-        text.append(f"| {item['stratum']} | {item['backend']} | {item['layer']} | {item['category']} | {item['count']} |")
+        text.append(f"| {item['suite']} / {item['stratum']} | {item['backend']} | {item['layer']} | {item['category']} | {item['count']} |")
     tail = analysis['high_tail']
     text += ['', f"### 6.3 {tail['backend'].capitalize()} 对称差高尾样本（≥ P95）", '',
-             f"指标 `{tail['metric']}`，分位 `{tail['quantile']}`，阈值 `{tail['threshold']}`，共 {tail['count']} 个样本。", '',
+             f"指标 `{tail['metric']}`，分位 `{tail['quantile']}`，按实验套件和数据层分别计算阈值，共 {tail['count']} 个样本。", '',
              tail['explanation'], '',
              '| 样本 | 层 | 参考 | 对称差 | 体积误差 | 包围盒误差 | 采样 Hausdorff | 是 P95 的倍数 |',
              '|---|---|---|---:|---:|---:|---:|---:|']
     for sample in tail['samples']:
-        text.append(f"| {sample['id']} | {sample['stratum']} | {sample['reference_type']} | "
+        text.append(f"| {sample['suite']} / {sample['id']} | {sample['stratum']} | {sample['reference_type']} | "
                     f"{_num(sample['symmetric_difference_relative_volume'])} | "
                     f"{_num(sample['volume_relative_error'])} | {_num(sample['bbox_relative_error'])} | "
                     f"{_num(sample['hausdorff_sampled_normalized'])} | {_num(sample['multiple_of_p95'])} |")
-    text += ['', '每个高尾样本需逐个查看其布尔历史/重建序列，再判断是 FreeCAD 特有缺陷还是共享前端误差被放大。', '',
+    text += ['', '端到端通过率为参考比较通过数/全部尝试数；未评价不算通过，也不等同于几何错误。验证集和测试集按 suite 分开。', '', '每个高尾样本需逐个查看其布尔历史/重建序列，再判断是 FreeCAD 特有缺陷还是共享前端误差被放大。', '',
              '高级特征/拓扑选择无法解析时显式拒绝，不能通过删除特征伪装成完整重构。', '',
              '## 7. 结论与不能声称的内容', '',
              '- 本轮为限定操作集的跨后端重构实验；不是全特征 CAD 转换或全数据集基准。',
@@ -295,6 +298,7 @@ def report(protocol=PROTOCOL, output=None):
              '- 规则方法没有学习训练过程；validation 用于工程检查，test 结果不得用于事后挑选阈值或无披露地改代码。',
              '- 时间统计在本机有限并发下测得，不作为跨机器或 API 公平耗时比较。', '',
              f'尚无执行回执的样本数：{len(missing)}。', '',
+             '本轮沿用已查看过的 WHUCAD 测试样本，属于软件回归验证，不作为新的未见测试。', '',
              '原始证据位于每个样本的 job.json、receipt.json、summary.json、IR、几何文件与日志。',
              '统计表见 per_sample.csv、geometry_metrics.csv、feature_coverage.csv、failures.csv 与 results.json。',
              '采样指标底噪/扰动检验及原生参数编辑检验由附加脚本写入 supplementary 目录，未运行不得声称完成。', '']

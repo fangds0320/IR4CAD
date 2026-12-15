@@ -1,0 +1,11 @@
+﻿suite,stratum,backend,samples,ok,reference_not_evaluated,decode,reconstruct,reference_mismatch
+analytic_rule,analytic,cadquery,26,24,2,,,
+analytic_rule,analytic,freecad,26,24,2,,,
+test_rule,augmented,cadquery,120,,,120,,
+test_rule,augmented,freecad,120,,,120,,
+test_rule,manual,cadquery,120,5,16,96,2,1
+test_rule,manual,freecad,120,5,17,96,,2
+validation_rule,augmented,cadquery,20,,,20,,
+validation_rule,augmented,freecad,20,,,20,,
+validation_rule,manual,cadquery,20,5,,15,,
+validation_rule,manual,freecad,20,5,,15,,

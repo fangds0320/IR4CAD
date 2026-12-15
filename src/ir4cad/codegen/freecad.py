@@ -5,7 +5,6 @@ backend (Sketcher::SketchObject, Part::Extrusion, Part::Revolution, Part::Fuse,
 Part::Cut, Part::Common, Part::Fillet), but it is a plain, reviewable script.
 """
 
-import json
 
 
 def _fmt(value):
@@ -26,7 +25,7 @@ import math
 import os
 
 import FreeCAD as App
-import FreeCAD.Base as Base
+from FreeCAD import Base
 import Part
 import Sketcher  # noqa: F401
 
@@ -88,43 +87,29 @@ def boolean(feature_id, kind, target, tool):
 
 
 def _matcher_helper():
-    return '''
-
+    return """
 def select_edges(shape, selection):
     matches = []
-    if selection.get("kind") == "plan_edges":
-        for index, edge in enumerate(shape.Shape.Edges):
-            a, b = edge.valueAt(edge.FirstParameter), edge.valueAt(edge.LastParameter)
-            for entry in selection["matches"]:
-                anchor = entry.get("anchor")
-                if anchor is None:
-                    continue
-                tol = entry.get("tolerance", 1e-4)
-                start, end = Base.Vector(*anchor[0]), Base.Vector(*anchor[1])
-                same = (a.distanceToPoint(start) <= tol and b.distanceToPoint(end) <= tol)
-                flipped = (a.distanceToPoint(end) <= tol and b.distanceToPoint(start) <= tol)
-                if same or flipped:
-                    matches.append(index + 1)
-                    break
-        if len(matches) != len(selection["matches"]):
-            raise RuntimeError(
-                "plan edge selector expected %d, got %d" % (len(selection["matches"]), len(matches))
-            )
-        return matches
     for index, edge in enumerate(shape.Shape.Edges):
-        curved = type(edge.Curve).__name__.lower() != "line"
-        if selection["geometry"] == "any" or curved == (selection["geometry"] == "circle"):
-            matches.append(index + 1)
+        curve_type = type(edge.Curve).__name__.lower()
+        if selection["geometry"] != "any" and selection["geometry"] not in curve_type:
+            continue
+        axis = selection.get("axis")
+        if axis is not None:
+            bb = edge.BoundBox
+            lo, hi = getattr(bb, axis.upper() + "Min"), getattr(bb, axis.upper() + "Max")
+            if max(abs(lo - selection["position"]), abs(hi - selection["position"])) > selection["tolerance"]:
+                continue
+        matches.append(index + 1)
     if len(matches) != selection["expected_count"]:
-        raise RuntimeError(
-            "edge selector expected %d, got %d" % (selection["expected_count"], len(matches))
-        )
+        raise RuntimeError("ambiguous geometric edge selector: expected %d, got %d" %
+                           (selection["expected_count"], len(matches)))
     return matches
-'''
+"""
 
 
 def _sketch_call(step):
-    loops = json.dumps(step.loops, sort_keys=True)
+    loops = repr(step.loops)
     return (
         f"objects[{step.id!r}] = make_sketch({step.id!r}, {_vec(step.origin)}, {_vec(step.x_axis)}, "
         f"{_vec(step.normal)},\n    {loops})"
@@ -146,7 +131,7 @@ def _feature_call(step):
         )
     return (
         f"target = objects[{step.target!r}]\n"
-        f"indices = select_edges(target, {json.dumps(step.selection, sort_keys=True)})\n"
+        f"indices = select_edges(target, {repr(step.selection)})\n"
         f"obj = DOC.addObject({'Part::Fillet' if step.kind == 'fillet' else 'Part::Chamfer'!r}, {step.id!r})\n"
         f"obj.Base = target\n"
         f"obj.Edges = [(i, {_fmt(step.size)}, {_fmt(step.size)}) for i in indices]\n"
@@ -179,15 +164,15 @@ def compile_freecad(doc, steps):
                     f"objects[{step.target!r}], tool)"
                 )
             lines.append("DOC.recompute()")
-        elif step.kind == "fillet":
+        elif step.kind in ("fillet", "chamfer"):
             lines.append(_feature_call(step))
     lines.append("")
     lines.append(f"OUTPUTS = {list(doc.outputs)!r}")
     lines.append("DOC.recompute()")
     for out in doc.outputs:
-        lines.append(f"if not objects[{out!r}].Shape.isValid():")
-        lines.append(f"    raise RuntimeError('invalid solid: {out}')")
-    lines.append(f"DOC.saveAs(os.path.join(os.path.dirname(__file__), {doc.model_id + '.FCStd'!r}))")
+        lines.append(f"if objects[{out!r}].Shape.isNull() or not objects[{out!r}].Shape.isValid() or not objects[{out!r}].Shape.Solids:")
+        lines.append(f"    raise RuntimeError({('invalid solid: ' + out)!r})")
+    lines.append(f"DOC.saveAs(os.path.join(os.path.dirname(__file__), {'model.FCStd'!r}))")
     return {
         "platform": "freecad",
         "code": "\n".join(lines) + "\n",

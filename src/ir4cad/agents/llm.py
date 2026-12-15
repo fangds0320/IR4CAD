@@ -1,85 +1,28 @@
-"""Optional LLM adapter that proposes a *platform modeling sequence*, not an IR.
+"""Optional JSON-only planning, deterministic compilation and BREP-gated adoption.
 
-Role change (the point of this module): the model is no longer asked to
-"normalize" an IR document, which duplicated the deterministic decoder and was
-judged by schema equality. Instead it is asked to plan, for one platform, a
-draft neutral modeling sequence plus the topology decisions (which geometric
-edge a fillet/chamfer refers to). Platform-native indices are exactly the thing
-that must not be trusted blindly, so every draft is checked against geometry:
-
-1. every step ID must exist in the deterministic neutral sequence (no invented
-   features, no dropped operations);
-2. locked numeric parameters are never taken from the model;
-3. the draft is compiled to a platform script, executed, and compared to the
-   deterministic script's geometry (volume / area / bbox / solid count);
-4. only a passing draft replaces the deterministic one, otherwise it is
-   discarded and the deterministic result stands.
-
-The model returns JSON only; this module never executes model-generated Python
-directly, and the platform compiler turns JSON into script text.
+The source IR remains authoritative. Candidates may reorder independent operations
+or change an explicit geometric edge selector. This is not raw-sequence decoding
+or a general topology recovery system. All artifacts are retained when output is set.
 """
-
 import json
+import math
 import os
+from pathlib import Path
 import tempfile
 import urllib.error
 import urllib.request
 
-from ..errors import IR4CADError, UnsupportedFeature
-from ..schema import CADDocument
+from ..errors import IR4CADError
 
 DRAFT_SCHEMA = {
-    "type": "object",
-    "required": ["platform", "steps", "topology"],
+    "type": "object", "required": ["steps"], "additionalProperties": False,
     "properties": {
-        "platform": {"type": "string"},
-        "rationale": {"type": "string"},
-        "steps": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "required": ["id", "kind"],
-                "properties": {
-                    "id": {"type": "string"},
-                    "kind": {"type": "string"},
-                    "profile": {"type": ["string", "null"]},
-                    "target": {"type": ["string", "null"]},
-                    "boolean": {"type": ["string", "null"]},
-                    "forward": {"type": "number"},
-                    "backward": {"type": "number"},
-                    "axis": {"type": ["string", "null"]},
-                    "angle": {"type": "number"},
-                    "selection": {"type": ["object", "null"]},
-                },
-            },
-        },
-        "topology": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "required": ["step_id", "geometry"],
-                "properties": {
-                    "step_id": {"type": "string"},
-                    "shape_id": {"type": "string"},
-                    "geometry": {
-                        "type": "object",
-                        "required": ["kind"],
-                        "properties": {
-                            "kind": {"type": "string"},
-                            "at": {"type": ["array", "null"]},
-                            "normal": {"type": ["array", "null"]},
-                            "center": {"type": ["array", "null"]},
-                            "radius": {"type": ["number", "null"]},
-                        },
-                    },
-                    "reason": {"type": "string"},
-                },
-            },
-        },
-        "unresolved": {"type": "array", "items": {"type": "object"}},
+        "platform": {"type": "string"}, "rationale": {"type": "string"},
+        "steps": {"type": "array", "items": {"type": "object", "required": ["id"],
+                   "properties": {"id": {"type": "string"}, "selection": {"type": "object"}}}},
+        "topology": {"type": "array"}, "unresolved": {"type": "array"},
     },
 }
-
 
 class JSONModelClient:
     def __init__(self, *, base_url=None, model=None, api_key=None, timeout=90):
@@ -130,146 +73,152 @@ class JSONModelClient:
 
 
 SYSTEM = (
-    "You are the platform modeling-sequence planner in IR4CAD. You do not rewrite IR geometry. "
-    "Given a deterministic neutral modeling sequence and the encoded sketches, propose a draft "
-    "modeling sequence for the requested platform. You may reorder independent features, merge "
-    "co-planar cuts, and choose which geometric edge a fillet/chamfer should target, but every "
-    "step ID must already exist in the deterministic sequence, no feature may be dropped, and any "
-    "topology you name must be described geometrically (kind/at/normal/center/radius) plus an "
-    "explicit sketch shape_id, never by a platform-native index. If you cannot decide a mapping, "
-    "list it under 'unresolved' rather than guessing."
+    "Return JSON only. Preserve every step ID exactly once. You may reorder independent steps, "
+    "but sketches and target solids must precede their consumers. Never merge or drop operations. "
+    "All geometry, dimensions, boolean semantics, and outputs are locked. Prefer id-only entries "
+    "for unchanged steps. For fillet/chamfer only, you may propose a selection using geometry "
+    "(any/line/circle), axis (x/y/z or null), position (mm or null), tolerance and expected_count. "
+    "Keep tolerance and expected_count unchanged. No native topology indices or sketch-edge "
+    "guesses. If unable to preserve semantics, return a nonempty unresolved list. "
+    "Your candidate will be executed and compared by properties and BREP symmetric difference "
+    "in the source coordinate frame before adoption."
 )
 
 
 def validate_draft(draft, steps, doc):
-    if not isinstance(draft, dict):
-        raise IR4CADError("LLM draft is not a JSON object")
-    if not isinstance(draft.get("steps"), list) or not draft["steps"]:
+    if not isinstance(draft, dict) or set(draft) - set(DRAFT_SCHEMA["properties"]):
+        raise IR4CADError("LLM draft must be an object with known fields")
+    entries = draft.get("steps")
+    if not isinstance(entries, list) or not entries:
         raise IR4CADError("LLM draft has no modeling steps")
-    known = {step.id for step in steps}
-    required_features = {op.id for op in doc.operations}
-    for entry in draft["steps"]:
-        if entry.get("id") not in known:
-            raise IR4CADError(f"LLM draft invented unknown step id {entry.get('id')!r}")
-        if entry.get("id") not in required_features:
-            raise IR4CADError(f"LLM draft used a step id that is not an operation: {entry.get('id')!r}")
-    if not required_features <= {entry["id"] for entry in draft["steps"]}:
-        raise IR4CADError("LLM draft dropped required features")
-    for node in draft.get("topology", []):
-        geometry = node.get("geometry") or {}
-        if not geometry.get("kind"):
-            raise IR4CADError("LLM topology node lacks a geometric kind")
-        if any(key.startswith("index") for key in geometry):
-            raise IR4CADError("LLM topology node used a platform index instead of geometry")
+    if any(not isinstance(e, dict) or not isinstance(e.get("id"), str) for e in entries):
+        raise IR4CADError("each draft step needs a string id")
+    ids = [e["id"] for e in entries]
+    if len(ids) != len(set(ids)) or set(ids) != {s.id for s in steps}:
+        raise IR4CADError("LLM draft invented, duplicated or dropped required steps")
+    if not isinstance(draft.get("unresolved", []), list) or draft.get("unresolved"):
+        raise IR4CADError("LLM draft has unresolved decisions")
+    nodes = draft.get("topology", [])
+    if not isinstance(nodes, list):
+        raise IR4CADError("topology must be a list")
+    for node in nodes:
+        if not isinstance(node, dict) or set(node) - {"step_id", "geometry", "reason"}:
+            raise IR4CADError("topology requires an explicit step_id and geometric selector")
+        if node.get("step_id") not in ids or not isinstance(node.get("geometry"), dict):
+            raise IR4CADError("invalid topology target or geometry")
+        if node["geometry"].get("kind") != "edge_selector":
+            raise IR4CADError("topology kind must be edge_selector; native indices are not supported")
+    def finite(value):
+        if isinstance(value, float) and not math.isfinite(value):
+            raise IR4CADError("nonfinite number in LLM draft")
+        if isinstance(value, dict):
+            for v in value.values():
+                finite(v)
+        elif isinstance(value, list):
+            for v in value:
+                finite(v)
+    finite(draft)
     return draft
 
 
 def plan_sequence(client, baseline, deterministic_steps, platform):
-    draft = client.ask_json(
-        "platform modeling-sequence planner",
-        SYSTEM,
-        {
-            "task": "Propose the modeling sequence for this platform.",
-            "platform": platform,
-            "deterministic_steps": [step.to_dict() for step in deterministic_steps],
-            "encoded_source": baseline.model_dump(mode="json"),
-        },
-        DRAFT_SCHEMA,
-    )
-    return validate_draft(draft, deterministic_steps, baseline)
+    draft = client.ask_json("platform modeling-sequence planner", SYSTEM,
+                           {"platform": platform,
+                            "deterministic_steps": [s.to_dict() for s in deterministic_steps],
+                            "encoded_source": baseline.model_dump(mode="json")}, DRAFT_SCHEMA)
+    validate_draft(draft, deterministic_steps, baseline)
+    if draft.get("platform", platform) != platform:
+        raise IR4CADError("LLM draft targets the wrong platform")
+    return draft
 
 
-def guarded_generation(client, baseline, *, platforms=("cadquery",), multi_agent=False, tolerance=1e-3):
-    """LLM -> draft plan -> compile-and-execute both -> adopt only on geometric equality."""
-    from ..codegen.neutral import build_steps
-    from ..metrics import compare_properties
-
-    steps = build_steps(baseline)
-    results, checks = {}, []
-    accepted, rejected = [], []
-    for platform in platforms:
-        try:
-            draft = plan_sequence(client, baseline, steps, platform)
-            if multi_agent:
-                review = client.ask_json(
-                    "independent sequence reviewer",
-                    SYSTEM,
-                    {
-                        "task": "Review this proposed sequence and return a corrected draft.",
-                        "platform": platform,
-                        "deterministic_steps": [step.to_dict() for step in steps],
-                        "proposal": draft,
-                    },
-                    DRAFT_SCHEMA,
-                )
-                draft = validate_draft(review, steps, baseline)
-            candidate_steps = _apply_plan(baseline, steps, draft)
-            if platform not in ("cadquery", "freecad"):
-                raise UnsupportedFeature(
-                    f"geometric check of an LLM draft needs an executable backend; {platform} ships only a "
-                    "script compiler, so draft adoption is disabled there"
-                )
-            with tempfile.TemporaryDirectory() as temp:
-                reference = _run_with_steps(platform, baseline, steps, f"{temp}/reference")
-                trial = _run_with_steps(platform, baseline, candidate_steps, f"{temp}/draft")
-            comparison = compare_properties(trial, reference)
-            passes = (
-                comparison["volume_relative_error"] <= tolerance
-                and comparison["bbox_relative_error"] <= tolerance
-                and comparison["solid_count_match"]
-            )
-            if passes:
-                results[platform] = candidate_steps
-                accepted.append(platform)
-                outcome = "adopted"
-            else:
-                rejected.append(platform)
-                outcome = "rejected: geometry diverged from the deterministic sequence"
-            checks.append({"platform": platform, "draft": draft, "comparison": comparison,
-                           "passes": passes, "outcome": outcome})
-        except (IR4CADError, UnsupportedFeature) as exc:
-            rejected.append(platform)
-            checks.append({"platform": platform, "error": str(exc), "passes": False,
-                           "outcome": "rejected: draft failed validation"})
-    return {
-        "doc": baseline,
-        "deterministic_steps": steps,
-        "platforms": {platform: results[platform] for platform in results},
-        "accepted": accepted,
-        "rejected": rejected,
-        "checks": checks,
-        "note": "The LLM plans topology/reordering only; a draft that does not reproduce the deterministic "
-                "geometry is discarded rather than trusted.",
-    }
-
-
-def _apply_plan(baseline: CADDocument, steps, draft):
+def _apply_plan(baseline, steps, draft):
     from ..codegen.neutral import step_from_plan
-
-    plan_by_id = {entry["id"]: entry for entry in draft["steps"]}
-    rebuilt = []
-    for step in steps:
-        entry = plan_by_id.get(step.id)
-        if entry is None:
-            raise IR4CADError(f"draft omitted step {step.id}")
+    validate_draft(draft, steps, baseline)
+    by_id = {s.id: s for s in steps}
+    seen, rebuilt = set(), []
+    for entry in draft["steps"]:
+        step = by_id[entry["id"]]
+        dependencies = [getattr(step, k, None) for k in ("sketch", "target")]
+        if any(dep is not None and dep not in seen for dep in dependencies):
+            raise IR4CADError(f"step {step.id} precedes a required sketch or target")
         rebuilt.append(step_from_plan(step, entry, draft.get("topology", []), steps))
+        seen.add(step.id)
     return rebuilt
 
 
-def _run_with_steps(platform, baseline, steps, output):
-    """Compile the drafted steps for one platform, execute them, and measure geometry."""
-    from pathlib import Path
+def guarded_generation(client, baseline, *, platforms=("cadquery",), multi_agent=False,
+                       tolerance=1e-6, output=None, freecad_cmd=None, timeout=120):
+    from ..backends.runner import run_backend
+    from ..codegen.neutral import build_steps
+    from ..codegen.verify import run_generated
+    from ..io import write_json
+    from ..metrics import compare_step_files, geometry_passes
 
-    from ..codegen import verify
-    from ..codegen.neutral import codegen_ir
-
+    if output is None:
+        with tempfile.TemporaryDirectory(prefix="ir4cad-plan-") as temp:
+            return guarded_generation(client, baseline, platforms=platforms, multi_agent=multi_agent,
+                                      tolerance=tolerance, output=temp, freecad_cmd=freecad_cmd, timeout=timeout)
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    block = codegen_ir(baseline, [platform], steps=steps)["platforms"][platform]
-    if platform == "cadquery":
-        script = output / "draft.cq.py"
-        script.write_text(block["code"], encoding="utf-8")
-        return verify._run_cadquery_script(script, output / "generated")
-    script = output / "draft.FCMacro"
-    script.write_text(block["code"], encoding="utf-8")
-    return verify._run_freecad_macro(script, output / "generated")
+    results, executions, checks = {}, {}, []
+    accepted, rejected = [], []
+    steps = []
+    try:
+        steps = build_steps(baseline)
+    except Exception as exc:
+        for platform in platforms:
+            rejected.append(platform)
+            checks.append({"platform": platform, "passes": False, "error": str(exc),
+                           "outcome": "rejected: source cannot be compiled"})
+    else:
+        for platform in dict.fromkeys(platforms):
+            folder = output / platform
+            folder.mkdir(parents=True, exist_ok=True)
+            draft = None
+            try:
+                if platform not in ("cadquery", "freecad"):
+                    raise IR4CADError(f"unsupported executable platform {platform}")
+                draft = plan_sequence(client, baseline, steps, platform)
+                write_json(folder / "proposal.json", draft)
+                if multi_agent:
+                    draft = client.ask_json("independent sequence reviewer", SYSTEM,
+                                            {"platform": platform, "proposal": draft,
+                                             "deterministic_steps": [s.to_dict() for s in steps]}, DRAFT_SCHEMA)
+                    validate_draft(draft, steps, baseline)
+                    if draft.get("platform", platform) != platform:
+                        raise IR4CADError("review draft targets the wrong platform")
+                    write_json(folder / "reviewed_proposal.json", draft)
+                candidate_steps = _apply_plan(baseline, steps, draft)
+                reference = run_backend(baseline, platform, folder / "reference",
+                                        freecad_cmd=freecad_cmd, timeout=timeout)
+                trial = run_generated(baseline, platform, candidate_steps, folder / "candidate",
+                                      freecad_cmd=freecad_cmd, timeout=timeout)
+                if reference["status"] != "ok" or trial["status"] != "ok":
+                    raise IR4CADError(f"cannot adopt candidate: reference={reference.get('error', reference['status'])}; "
+                                     f"candidate={trial.get('error', trial['status'])}")
+                comparison = compare_step_files(trial["step"], reference["step"])
+                passes = geometry_passes(comparison, tolerance)
+                if passes:
+                    results[platform] = candidate_steps
+                    trial["execution"] = "accepted_llm_plan"
+                    write_json(folder / "candidate" / "backend_result.json", trial)
+                    executions[platform] = trial
+                    accepted.append(platform)
+                else:
+                    rejected.append(platform)
+                check = {"platform": platform, "draft": draft, "comparison": comparison,
+                         "tolerance": tolerance, "passes": passes,
+                         "outcome": "adopted" if passes else "rejected: geometry diverged"}
+            except Exception as exc:
+                rejected.append(platform)
+                check = {"platform": platform, "draft": draft, "error": str(exc),
+                         "error_type": type(exc).__name__, "passes": False,
+                         "outcome": "rejected: validation or execution failed"}
+            checks.append(check)
+            write_json(folder / "acceptance.json", check)
+    write_json(output / "checks.json", checks)
+    return {"doc": baseline, "deterministic_steps": steps, "platforms": results,
+            "execution_results": executions, "accepted": accepted, "rejected": rejected,
+            "checks": checks, "note": "Accepted generated artifacts are final outputs; rejected plans "
+            "fall back to the direct rule backend. Source IR remains authoritative."}

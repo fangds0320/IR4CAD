@@ -1,0 +1,49 @@
+{
+  "same_seed_repeatable": true,
+  "self_mesh_distances": [
+    {
+      "chamfer_squared": 0.8331762348139349,
+      "hausdorff_sampled": 2.6095354755095768,
+      "chamfer_squared_normalized": 8.958884245311128e-05,
+      "hausdorff_sampled_normalized": 0.02705962233788822,
+      "sample_count": 5000,
+      "seed": 42,
+      "reference_diagonal": 96.43650760992955,
+      "alignment": "none",
+      "reference": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD\\runs\\current\\supplementary\\mesh_reference\\model.stl"
+    },
+    {
+      "chamfer_squared": 0.8319611739874033,
+      "hausdorff_sampled": 2.641973138418408,
+      "chamfer_squared_normalized": 8.94581907513337e-05,
+      "hausdorff_sampled_normalized": 0.027395985233152287,
+      "sample_count": 5000,
+      "seed": 43,
+      "reference_diagonal": 96.43650760992955,
+      "alignment": "none",
+      "reference": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD\\runs\\current\\supplementary\\mesh_reference\\model.stl"
+    },
+    {
+      "chamfer_squared": 0.81667506803345,
+      "hausdorff_sampled": 2.8117836613177216,
+      "chamfer_squared_normalized": 8.781452344445699e-05,
+      "hausdorff_sampled_normalized": 0.029156838328187315,
+      "sample_count": 5000,
+      "seed": 44,
+      "reference_diagonal": 96.43650760992955,
+      "alignment": "none",
+      "reference": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD\\runs\\current\\supplementary\\mesh_reference\\model.stl"
+    }
+  ],
+  "native_edit": {
+    "available": true,
+    "passed": true,
+    "returncode": 0,
+    "before": 79999.99999999999,
+    "after": 84000.0,
+    "length": 21.0,
+    "valid": true,
+    "solid_count": 1
+  },
+  "scope": "Independent diagnostics; not WHUCAD accuracy or LLM results."
+}

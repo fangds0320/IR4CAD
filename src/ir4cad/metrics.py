@@ -89,3 +89,27 @@ def compare_meshes(actual, reference, *, count=10000, seed=42):
         }
     )
     return m
+
+
+def compare_shapes(actual, reference):
+    """Properties and symmetric difference, in the original shared coordinate frame."""
+    from .backends.cadquery_backend import statistics
+    comparison = compare_properties(statistics(actual), statistics(reference))
+    difference = abs(actual.cut(reference).Volume()) + abs(reference.cut(actual).Volume())
+    comparison["symmetric_difference_relative_volume"] = difference / max(abs(reference.Volume()), 1e-12)
+    return comparison
+
+
+def compare_step_files(actual, reference):
+    import cadquery as cq
+    return compare_shapes(cq.importers.importStep(str(actual)).val(),
+                          cq.importers.importStep(str(reference)).val())
+
+
+def geometry_passes(comparison, tolerance=1e-6):
+    import math
+    keys = ("volume_relative_error", "area_relative_error", "bbox_relative_error",
+            "symmetric_difference_relative_volume")
+    return (comparison.get("valid") is True and comparison.get("solid_count_match") is True
+            and all(isinstance(comparison.get(k), (int, float))
+                    and math.isfinite(comparison[k]) and 0 <= comparison[k] <= tolerance for k in keys))

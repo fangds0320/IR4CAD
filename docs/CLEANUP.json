@@ -1,0 +1,144 @@
+[
+  {
+    "action": "archived outside active project",
+    "destination": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD_archive\\legacy_runs_20261213",
+    "source": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD\\runs"
+  },
+  {
+    "action": "archived outside active project",
+    "destination": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD_archive\\research_materials_20261213",
+    "source": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD\\.research"
+  },
+  {
+    "action": "archived outside active project",
+    "destination": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD_archive\\legacy_protocol_20261213",
+    "source": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD\\experiments\\thesis_v1"
+  },
+  {
+    "action": "archived outside active project",
+    "destination": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD_archive\\legacy_verification.json",
+    "source": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD\\docs\\verification.json"
+  },
+  {
+    "action": "archived outside active project",
+    "destination": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD_archive\\legacy_运行说明.md",
+    "source": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD\\运行说明.md"
+  },
+  {
+    "action": "archived outside active project",
+    "destination": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD_archive\\legacy_当前实现与验证.md",
+    "source": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD\\当前实现与验证.md"
+  },
+  {
+    "action": "archived outside active project",
+    "destination": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD_archive\\retired_com_placeholder.py",
+    "source": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD\\src\\ir4cad\\codegen\\com.py"
+  },
+  {
+    "action": "deleted duplicate installer",
+    "bytes": 361281290,
+    "path": "IR4CAD_archive/research_materials_20261213/FreeCAD_26.3-Windows-x86_64.7z",
+    "reason": "extracted runtime retained and verified"
+  },
+  {
+    "action": "preserved runtime state",
+    "paths": [
+      ".venv",
+      ".tools",
+      ".git",
+      ".idea",
+      "data",
+      "src/ir4cad.egg-info"
+    ],
+    "reason": "Not redundant: environment, Git history/index, editor settings, datasets and editable-install metadata."
+  },
+  {
+    "action": "archived disposable test details",
+    "source": ".test_tmp",
+    "destination": "../IR4CAD_archive/release_test_details_20261213",
+    "reason": "Latest compact verification evidence retained in experiments/current/verification."
+  },
+  {
+    "action": "deleted pytest cache",
+    "source": ".pytest_cache",
+    "reason": "Reproducible cache; passing test XML retained."
+  },
+  {
+    "action": "removed regenerable caches and source egg-info; installed dist-info preserved",
+    "preserved": [
+      ".venv packages",
+      ".tools binaries",
+      ".venv/Lib/site-packages/ir4cad-0.1.0.dist-info"
+    ],
+    "reason": "Installed editable distribution remains importable and version 0.1.0. Optional reinstall without build isolation failed because setuptools is not installed; no success is claimed."
+  },
+  {
+    "path": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD_archive\\legacy_runs_20261213",
+    "files": 5223,
+    "bytes": 68184450,
+    "action": "deleted redundant unpacked archive or disposable outputs after archive verification"
+  },
+  {
+    "path": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD_archive\\legacy_protocol_20261213",
+    "files": 37,
+    "bytes": 3310479,
+    "action": "deleted redundant unpacked archive or disposable outputs after archive verification"
+  },
+  {
+    "path": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD_archive\\release_test_details_20261213",
+    "files": 786,
+    "bytes": 7774957,
+    "action": "deleted redundant unpacked archive or disposable outputs after archive verification"
+  },
+  {
+    "path": "D:\\PyCharm IDE\\Python_Projects\\IR4CAD_archive\\research_materials_20261213",
+    "files": 59,
+    "bytes": 23381529,
+    "action": "deleted redundant unpacked archive or disposable outputs after archive verification"
+  },
+  {
+    "path": "temp_check",
+    "bytes": 2811727,
+    "action": "deleted regenerable temporary output/cache"
+  },
+  {
+    "path": ".ruff_cache",
+    "bytes": 2378,
+    "action": "deleted regenerable temporary output/cache"
+  },
+  {
+    "path": ".pytest_cache",
+    "bytes": 4121,
+    "action": "deleted regenerable temporary output/cache"
+  },
+  {
+    "path": "src\\ir4cad\\__pycache__",
+    "bytes": 46242,
+    "action": "deleted regenerable temporary output/cache"
+  },
+  {
+    "path": "src\\ir4cad\\agents\\__pycache__",
+    "bytes": 15561,
+    "action": "deleted regenerable temporary output/cache"
+  },
+  {
+    "path": "src\\ir4cad\\backends\\__pycache__",
+    "bytes": 18340,
+    "action": "deleted regenerable temporary output/cache"
+  },
+  {
+    "path": "src\\ir4cad\\codegen\\__pycache__",
+    "bytes": 40781,
+    "action": "deleted regenerable temporary output/cache"
+  },
+  {
+    "path": "src\\ir4cad\\importers\\__pycache__",
+    "bytes": 33315,
+    "action": "deleted regenerable temporary output/cache"
+  },
+  {
+    "path": "tests\\__pycache__",
+    "bytes": 49628,
+    "action": "deleted regenerable temporary output/cache"
+  }
+]

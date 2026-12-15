@@ -34,17 +34,30 @@ def pipeline(
     started = time.time()
     source = Path(source).resolve()
     events = []
-    if source.suffix.lower() == ".json":
-        baseline = CADDocument.load(source)
-        events.append({"stage": "input", "implementation": "validated IR loader"})
-    elif source.suffix.lower() in (".step", ".stp"):
-        from .importers.step_inverse import import_step_reverse
-
-        baseline = import_step_reverse(source)
-        events.append({"stage": "input", "implementation": "weak STEP/BREP inverse"})
-    else:
-        baseline = import_whucad(source, encoding=encoding, scale=scale, prefix=prefix)
-        events.append({"stage": "input", "implementation": "WHUCAD deterministic decoder"})
+    for name in ("summary.json", "llm_calls.json", "llm_plan_checks.json", "decoded.ir.json", "model.ir.json"):
+        target = output / name
+        if target != source:
+            target.unlink(missing_ok=True)
+    write_json(output / "input_status.json", {"status": "started"})
+    try:
+        if source.suffix.lower() == ".json":
+            baseline = CADDocument.load(source)
+            events.append({"stage": "input", "implementation": "validated IR loader"})
+        elif source.suffix.lower() in (".step", ".stp"):
+            from .importers.step_inverse import import_step_reverse
+    
+            baseline = import_step_reverse(source)
+            events.append({"stage": "input", "implementation": "weak STEP/BREP inverse"})
+        else:
+            baseline = import_whucad(source, encoding=encoding, scale=scale, prefix=prefix)
+            events.append({"stage": "input", "implementation": "WHUCAD deterministic decoder"})
+    except Exception as exc:
+        write_json(output / "input_status.json", {"status": "failed", "error": str(exc)})
+        raise
+    write_json(output / "input_status.json", {
+        "status": "unresolved" if any(o.kind == "unresolved" for o in baseline.operations) else "decoded",
+        "partial": baseline.partial,
+    })
     baseline.save(output / "decoded.ir.json")
     doc = baseline
     llm_plan = None
@@ -55,7 +68,8 @@ def pipeline(
         executable = [b for b in backends if b in ("cadquery", "freecad")]
         llm_plan = guarded_generation(
             client, baseline, platforms=executable or ["cadquery"],
-            multi_agent=mode == "multi-agent",
+            multi_agent=mode == "multi-agent", output=output / "plans",
+            freecad_cmd=freecad_cmd, timeout=timeout,
         )
         write_json(output / "llm_calls.json", client.calls)
         write_json(output / "llm_plan_checks.json", llm_plan["checks"])
@@ -65,9 +79,13 @@ def pipeline(
     doc.save(output / "model.ir.json")
     results = {}
     for backend in dict.fromkeys(backends):
-        results[backend] = run_backend(
-            doc, backend, output / backend, freecad_cmd=freecad_cmd, timeout=timeout
-        )
+        if llm_plan and backend in llm_plan["execution_results"]:
+            results[backend] = llm_plan["execution_results"][backend]
+        else:
+            results[backend] = run_backend(
+                doc, backend, output / backend, freecad_cmd=freecad_cmd, timeout=timeout
+            )
+            results[backend]["execution"] = "rule_fallback" if llm_plan else "direct_rule"
         events.append({"stage": "execute", "backend": backend, "status": results[backend]["status"]})
     comparisons = []
     evaluation_errors = []

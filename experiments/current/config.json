@@ -1,5 +1,5 @@
 {
-  "protocol": "thesis_v1",
+  "protocol": "current_20261213_regression",
   "seed": 20261207,
   "mesh_seed": 42,
   "mesh_samples": 5000,
@@ -24,5 +24,7 @@
   "backend_timeout_seconds": 60,
   "selection": "SHA256(seed|split|stratum|official_id), smallest hashes; no success-based replacement",
   "weighting": "report strata separately; balanced pooled rate is not the population rate",
-  "reference_frame": "unaltered upstream coordinates, no centering/scaling/ICP; normalized length mapped 1:1"
+  "reference_frame": "unaltered upstream coordinates, no centering/scaling/ICP; normalized length mapped 1:1",
+  "test_disclosure": "Same previously inspected test IDs as thesis_v1; this run is a software regression, not an unseen generalization test.",
+  "llm_scope": "Optional constrained planning with BREP-gated adoption; rule run uses no model API."
 }

@@ -1,6 +1,5 @@
 """Compile neutral modeling steps into a readable, re-runnable CadQuery script."""
 
-import json
 
 
 def _fmt(value):
@@ -44,25 +43,15 @@ def _build_common_helpers():
         "",
         "",
         "def _matches(edge, selection):",
-        '    if selection.get("kind") == "plan_edges":',
-        '        return any(_anchor_hits(edge, m) for m in selection["matches"])',
-        '    if selection["geometry"] == "any":',
-        "        return True",
-        '    curved = edge.geomType().upper() != "LINE"',
-        '    return curved == (selection["geometry"] == "circle")',
-        "",
-        "",
-        "def _anchor_hits(edge, match):",
-        '    anchor = match.get("anchor")',
-        '    if anchor is None:',
+        '    if selection["geometry"] != "any" and edge.geomType().lower() != selection["geometry"]:',
         "        return False",
-        '    tol = match.get("tolerance", 1e-4)',
-        "    start = cq.Vector(*anchor[0])",
-        "    end = cq.Vector(*anchor[1])",
-        "    a, b = edge.startPoint(), edge.endPoint()",
-        "    same = (a.sub(start).Length <= tol and b.sub(end).Length <= tol)",
-        "    flipped = (a.sub(end).Length <= tol and b.sub(start).Length <= tol)",
-        "    return same or flipped",
+        '    axis = selection.get("axis")',
+        "    if axis is not None:",
+        "        bb = edge.BoundingBox()",
+        '        lo, hi = getattr(bb, axis + "min"), getattr(bb, axis + "max")',
+        '        if max(abs(lo - selection["position"]), abs(hi - selection["position"])) > selection["tolerance"]:',
+        "            return False",
+        "    return True",
     ]
 
 
@@ -121,12 +110,13 @@ def _feature_lines(step):
         return [
             f"shape = SOLIDS[{step.target!r}]",
             "edges = [e for e in shape.Edges() "
-            f"if _matches(e, {json.dumps(step.selection, sort_keys=True)})]",
+            f"if _matches(e, {repr(step.selection)})]",
             f"if len(edges) != {step.selection['expected_count']}:",
             f'    raise ValueError("edge selector expected {step.selection["expected_count"]}, got %d" % len(edges))',
-            f"SOLIDS[{step.id!r}] = shape.{fn}({_fmt(step.size)}, edges)",
+            f"SOLIDS[{step.id!r}] = shape.{fn}({_fmt(step.size)}, "
+            + ("None, " if step.kind == "chamfer" else "") + "edges)",
         ]
-    lines.append(f"SOLIDS[{step.id!r}] = {_boolean_expression(step)}")
+    lines.append(f"SOLIDS[{step.id!r}] = ({_boolean_expression(step)}).clean()")
     return lines
 
 
@@ -150,7 +140,8 @@ def compile_cadquery(doc, steps):
     lines.append(f"    return [{selected}]")
     lines.append("")
     lines.append("")
-    lines.append("solids = build()")
+    lines.append("if __name__ == '__main__':")
+    lines.append("    solids = build()")
     return {
         "platform": "cadquery",
         "code": "\n".join(lines) + "\n",

@@ -1,41 +1,14 @@
-# Experiment protocol
+# Evaluation protocol
 
-1. Select a declared dataset split and version. For the bundled convenience samples,
-   `data/whucad_samples/manifest.json` records upstream file hashes; those first files
-   are not a statistically representative benchmark. Download the full dataset separately.
-2. Freeze the IR schema, source `--scale`, backend versions, raster tessellation and
-   `--mesh-samples`/seed. Use identical source paths/coordinate systems across runs.
-3. For every sample count conversion failures, unresolved feature blocks, backend
-   execution failures and completed outputs. Report **full execution success** with all
-   attempted inputs in the denominator. Partial reconstruction is a separate metric.
-4. Report geometry validity, solid count, volume, area and axis-aligned bounds in mm.
-   Cross-backend comparisons measure consistency, not correctness.
-5. If independently reconstructed reference STL meshes exist, pass `--reference-dir`
-   (same relative paths and coordinate frame). Measure sampled symmetric squared
-   Chamfer and sampled Hausdorff. Independent finite surface sampling has a nonzero
-   Chamfer floor even for identical surfaces. Report sample count and seed; inspect
-   example meshes. Do not compare a normalized unit mesh to unscaled physical geometry.
-6. For study design, compare a deterministic rule baseline against optional LLM and
-   two-role modes on the same samples, using the same model, backend and sampling settings.
-   Record token usage and model/version; API costs vary. The two-role mode is an
-   actual pair of LLM calls; deterministic pipeline modules are not misreported as agents.
-7. For cross-platform editing, open FreeCAD `.FCStd` and change a feature's length.
-   CadQuery `.step` is geometry exchange with no native editable feature history.
+1. Freeze sample selection, source hashes, runtime versions, scale, metric seed and tolerances. Preserve all attempted samples, including failures and missing references.
+2. Count separately: input unavailable; decode failure or unresolved operations; reconstruction failure; invalid solid; valid solid but reference mismatch; reference not evaluated; reference passed. Group by suite/mode, stratum and backend.
+3. Full execution and valid solids do not prove reference accuracy. STEP comparisons require valid solids, matching solid count, finite volume/area/bbox errors and symmetric difference below thresholds. End-to-end reference pass rate uses all attempts as denominator. Missing reference is not a pass and is not itself a shape mismatch.
+4. Compare in original shared coordinates. No independent centering, scaling or ICP. WHUCAD normalized coordinates map to declared mm via scale; original manufacturing dimensions cannot be inferred.
+5. Sampled mesh Chamfer/Hausdorff has nonzero self-distance. Record seeds and sample counts; do not confuse a sampled surface metric with exact geometry equivalence.
+6. LLM candidates are constrained JSON plans, deterministically compiled and actually executed. Keep proposals, acceptance decisions, script, STEP/STL, native file and logs. Final accepted outputs must point to those candidate artifacts. Rejection falls back visibly to the rule backend. This gate checks agreement with the rule baseline, not independent truth.
+7. Live model comparisons require provider/model/version/usage plus the same input samples. Mock-client tests prove control flow only. No live model result is currently claimed.
+8. Native edit tests must create dedicated fresh files; never mutate a frozen experiment model. Numeric before/after volume assertions are required.
 
-Benchmarks write `results.csv`, `benchmark.json`, `samples.json` and `REPORT.md`.
-The local dashboard reads run summaries. Individual `run` files retain IR, execution
-trace, geometry, provenance, logs and optional external reference comparisons.
+Current protocol: experiments/current. Runtime outputs: runs/current. This is an explicitly disclosed regression on the prior selection; test IDs were already inspected. Further method optimization should use validation, with a newly declared holdout for unseen evaluation.
 
-Known validity limits: upstream WHUCAD vectors can encode CATIA B-Rep selections that
-cannot be carried across platforms by their numeric indexes. Resolving these requires
-geometric correspondence matching; first-pass IR intentionally fails rather than guessing.
-
-
-## Frozen undergraduate thesis run
-
-The executable protocol, official split, fixed balanced sampling manifest, thresholds,
-per-sample evidence, generated report, and plots are in `experiments/thesis_v1/`
-and `runs/thesis_v1/`. Start with `experiments/thesis_v1/实验说明.md` and the generated
-`experiments/thesis_v1/results/REPORT.md`. The test set has been evaluated once in
-this local thesis_v1 run. Do not tune on it and present it again as an unseen test;
-future changes require validation-first development and a newly declared holdout.
+CadQuery and FreeCAD share the OCCT ecosystem. Native history is available in FreeCAD; matching shape alone does not prove original constraints or feature-history recovery. Advanced WHUCAD topology selections and industrial COM remain outside supported scope.

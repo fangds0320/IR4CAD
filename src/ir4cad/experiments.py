@@ -27,7 +27,7 @@ from .importers.whucad import UPSTREAM_REVISION
 from .io import read_json, sha256, write_json
 
 ROOT = Path(__file__).resolve().parents[2]
-PROTOCOL = ROOT / "experiments/thesis_v1"
+PROTOCOL = ROOT / "experiments/current"
 MESH_REV = "795fbf9951f204cbf4ee30e372c1a1ce9fdfae2e"
 BREP_REV = "864668c06d09fbf1d0e0e40af12bc1e87d93a8e3"
 SPLIT_URL = (
@@ -35,7 +35,7 @@ SPLIT_URL = (
     "data/train_val_test_split_data_split.json"
 )
 DEFAULT_CONFIG = {
-    "protocol": "thesis_v1",
+    "protocol": "current",
     "seed": 20261207,
     "mesh_seed": 42,
     "mesh_samples": 5000,
@@ -363,7 +363,7 @@ def worker(job_path):
 
 def run(protocol=PROTOCOL, output=None, suite='validation', mode='rule', workers=2, prefix=False):
     protocol = Path(protocol)
-    output = Path(output or ROOT / 'runs/thesis_v1')
+    output = Path(output or ROOT / 'runs/current')
     if mode != 'rule' and not all(os.environ.get(k) for k in
                                  ('IR4CAD_LLM_BASE_URL', 'IR4CAD_LLM_MODEL', 'IR4CAD_LLM_API_KEY')):
         raise IR4CADError('API not configured; no substitute or fabricated LLM results will be run')
@@ -435,6 +435,10 @@ def run(protocol=PROTOCOL, output=None, suite='validation', mode='rule', workers
         result.update({'job_sha256': digest(job), 'sample': row['id'], 'seconds': time.perf_counter() - start,
                        'summary': str(target / 'summary.json') if (target / 'summary.json').exists() else None,
                        'summary_sha256': sha256(target / 'summary.json') if (target / 'summary.json').exists() else None})
+        input_status = target / 'input_status.json'
+        if input_status.exists():
+            result['decode_status'] = read_json(input_status).get('status', 'unknown')
+            result['decode_failed'] = result['decode_status'] in ('failed', 'unresolved')
         write_json(receipt, result)
         return result
 
@@ -458,7 +462,7 @@ def main(argv=None):
     p.add_argument('--workers', type=int, default=4)
     p = sub.add_parser('run')
     p.add_argument('--protocol', type=Path, default=PROTOCOL)
-    p.add_argument('--output', type=Path, default=ROOT / 'runs/thesis_v1')
+    p.add_argument('--output', type=Path, default=ROOT / 'runs/current')
     p.add_argument('--suite', choices=['analytic', 'validation', 'test'], default='validation')
     p.add_argument('--mode', choices=['rule', 'llm', 'multi-agent'], default='rule')
     p.add_argument('--workers', type=int, default=2)
@@ -467,7 +471,7 @@ def main(argv=None):
     p.add_argument('job', type=Path)
     p = sub.add_parser('report')
     p.add_argument('--protocol', type=Path, default=PROTOCOL)
-    p.add_argument('--output', type=Path, default=ROOT / 'runs/thesis_v1')
+    p.add_argument('--output', type=Path, default=ROOT / 'runs/current')
     args = vars(parser.parse_args(argv))
     command = args.pop('command')
     if command == 'worker':

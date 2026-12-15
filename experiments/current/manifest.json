@@ -1,6 +1,6 @@
 {
   "protocol": "thesis_v1",
-  "config_sha256": "c84fe40caadf8374b5e52cca466ca23f6f069fd60b990476ec1bcae5e8598301",
+  "config_sha256": "4805339fbf89e998d8ac6f63d661f3d183ae3fdd20c58fe7b1cda8d994561eef",
   "official_split_sha256": "b403d8487a58c2d967b0f0af8dcc459006db8eb6d31817f3b8f9766bb244e86c",
   "official_split_url": "https://raw.githubusercontent.com/fazhihe/WHUCAD/87c85a74d233115b85a4aaef95b5b301038d6025/data/train_val_test_split_data_split.json",
   "dataset_revision": "87c85a74d233115b85a4aaef95b5b301038d6025",
@@ -6347,5 +6347,6 @@
       }
     }
   ],
-  "note": "Fixed balanced subset of official splits, NOT all WHUCAD and NOT a pooled population estimate"
+  "note": "Fixed balanced subset of official splits, NOT all WHUCAD and NOT a pooled population estimate",
+  "regression_of": "thesis_v1; same data selection and source hashes"
 }

@@ -2,8 +2,8 @@
 
 Scope is deliberately narrow: one solid built as a prismatic body (a planar
 cross-section extruded along a straight normal). Edges of the section wire are
-classified into lines and arcs from their underlying OCCT curve, so a round
-extrusion can be recovered exactly. Cylindrical side faces, holes, splines and
+classified into lines and arcs from their underlying OCCT curve, for a polygonal
+prismatic solid only. Cylindrical side faces, holes, splines and
 anything else are *rejected* with an explicit reason; nothing is guessed.
 
 Runs on CadQuery's OCCT importer, so no FreeCAD and no LLM are needed.
@@ -19,7 +19,7 @@ from ..io import sha256
 from ..schema import CADDocument
 
 PLANE_TOL = 1e-6
-PARALLEL_TOL = 0.999
+PARALLEL_TOL = 1.0 - 1e-9
 
 
 def _read_step(path):
@@ -33,7 +33,7 @@ def _read_step(path):
         workplane = cq.importers.importStep(str(path))
     except Exception as exc:
         raise IR4CADError(f"STEP import failed: {exc}") from None
-    return workplane.val()
+    return cq.Compound.makeCompound(workplane.vals())
 
 
 def _point(value):
@@ -76,7 +76,7 @@ def _coplanar_pair(shape):
             if abs(area_a - area_b) > 1e-6 * max(area_a, 1.0):
                 continue
             if best is None or distance > best["thickness"]:
-                outward = na if float(np.dot(pb - pa, na)) < 0 else -na
+                inward = na if float(np.dot(pb - pa, na)) > 0 else -na
                 best = {
                     "front_index": i,
                     "back_index": j,
@@ -84,7 +84,7 @@ def _coplanar_pair(shape):
                     "back": b,
                     "front_point": pa,
                     "back_point": pb,
-                    "normal": outward,
+                    "normal": inward,
                     "thickness": distance,
                 }
     return best
@@ -152,6 +152,10 @@ def import_step_reverse(path, *, model_id=None):
     if len(solids) != 1:
         raise UnsupportedFeature(f"inverse path supports exactly one solid, got {len(solids)}")
     solid = solids[0]
+    if not solid.isValid():
+        raise UnsupportedFeature("invalid input solid")
+    if any(face.innerWires() for face in solid.Faces()):
+        raise UnsupportedFeature("holes/inner wires are not supported by this experimental inverse path")
     cap = _coplanar_pair(solid)
     if cap is None:
         raise UnsupportedFeature("no anti-parallel equal-area cap pair (not a prismatic extrusion)")
@@ -203,7 +207,7 @@ def import_step_reverse(path, *, model_id=None):
 
     Sketch.model_validate(sketch)
     Extrude.model_validate(extrude)
-    return CADDocument.model_validate(
+    doc = CADDocument.model_validate(
         {
             "model_id": model_id or Path(path).stem,
             "source": {
@@ -212,8 +216,8 @@ def import_step_reverse(path, *, model_id=None):
                 "path": str(Path(path).resolve()),
                 "sha256": sha256(path),
                 "coordinate_scale_to_mm": 1.0,
-                "inverse_note": "one planar section outline extruded along the cap normal; arcs recovered "
-                                "from CIRCLE edges; holes, side cylinders and splines are rejected.",
+                "inverse_note": "experimental polygonal prism recognition; original feature history is not recovered; "
+                                "holes, curved faces and splines are rejected; geometry verified in source coordinates.",
             },
             "operations": [sketch, extrude],
             "outputs": ["feature_0001"],
@@ -224,6 +228,17 @@ def import_step_reverse(path, *, model_id=None):
             ],
         }
     )
+
+    import cadquery as cq
+    from ..backends.cadquery_backend import wires
+    from ..metrics import compare_shapes, geometry_passes
+    ws = wires(cq, doc.operations[0])
+    rebuilt = cq.Solid.extrudeLinear(ws[0], ws[1:], cq.Vector(*normal).multiply(cap["thickness"]))
+    comparison = compare_shapes(rebuilt, solid)
+    if not geometry_passes(comparison):
+        raise UnsupportedFeature(f"inverse geometry differs from source STEP: {comparison}")
+    doc.source["geometry_verification"] = comparison
+    return doc
 
 
 def _world_from_2d(vec, normal):

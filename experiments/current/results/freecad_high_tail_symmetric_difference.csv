@@ -1,0 +1,2 @@
+﻿suite,stratum,id,reference_type,symmetric_difference_relative_volume,volume_relative_error,bbox_relative_error,hausdorff_sampled_normalized,threshold_p95,multiple_of_p95
+test_rule,manual,0101/100002728,official_step_reference,0.4174685305634274,0.49331056464764034,1.2480611995650234e-07,,0.2922279713943989,1.4285714285714302

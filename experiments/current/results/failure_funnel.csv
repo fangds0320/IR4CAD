@@ -1,0 +1,11 @@
+﻿suite,stratum,backend,attempted,decoded,reconstructed,geometrically_valid,reference_evaluated,reference_passed,reference_failed,valid_reference_not_evaluated,decode_unknown,decode_failure_rate,reconstruct_failure_rate,invalid_geometry_rate,reference_failure_rate,end_to_end_rate
+analytic_rule,analytic,cadquery,26,26,26,26,24,24,0,2,0,0.0,0.0,0.0,0.0,0.9230769230769231
+analytic_rule,analytic,freecad,26,26,26,26,24,24,0,2,0,0.0,0.0,0.0,0.0,0.9230769230769231
+test_rule,augmented,cadquery,120,0,0,0,0,0,0,0,0,1.0,0.0,0.0,0.0,0.0
+test_rule,augmented,freecad,120,0,0,0,0,0,0,0,0,1.0,0.0,0.0,0.0,0.0
+test_rule,manual,cadquery,120,24,22,22,6,5,1,16,0,0.8,0.016666666666666666,0.0,0.008333333333333333,0.041666666666666664
+test_rule,manual,freecad,120,24,24,24,7,5,2,17,0,0.8,0.0,0.0,0.016666666666666666,0.041666666666666664
+validation_rule,augmented,cadquery,20,0,0,0,0,0,0,0,0,1.0,0.0,0.0,0.0,0.0
+validation_rule,augmented,freecad,20,0,0,0,0,0,0,0,0,1.0,0.0,0.0,0.0,0.0
+validation_rule,manual,cadquery,20,5,5,5,5,5,0,0,0,0.75,0.0,0.0,0.0,0.25
+validation_rule,manual,freecad,20,5,5,5,5,5,0,0,0,0.75,0.0,0.0,0.0,0.25
